@@ -109,33 +109,33 @@
       <mxGeometry x="140" y="360" width="660" height="330" as="geometry"/>
     </mxCell>
     <mxCell id="cloudflared" value="cloudflared コンテナ&lt;br&gt;(Cloudflare Tunnel接続)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="40" y="50" width="200" height="90" as="geometry"/>
+      <mxGeometry x="25" y="50" width="180" height="90" as="geometry"/>
     </mxCell>
     <mxCell id="backend" value="backend コンテナ&lt;br&gt;Spring Boot（stgプロファイル）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="340" y="50" width="260" height="90" as="geometry"/>
-    </mxCell>
-    <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 18" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="40" y="190" width="200" height="100" as="geometry"/>
+      <mxGeometry x="230" y="50" width="220" height="90" as="geometry"/>
     </mxCell>
     <mxCell id="mailpit" value="mailpit コンテナ&lt;br&gt;実配送なし・確認用" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="340" y="190" width="260" height="100" as="geometry"/>
+      <mxGeometry x="475" y="50" width="160" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 18" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
+      <mxGeometry x="240" y="190" width="200" height="100" as="geometry"/>
     </mxCell>
     <mxCell id="note" value="※ コンテナ間通信はCoolifyが構築する用途別のDockerネットワーク（tunnel-net / db-net / mail-net）経由で行う" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
       <mxGeometry x="140" y="700" width="660" height="40" as="geometry"/>
     </mxCell>
-    <mxCell id="e1" value="HTTPS&lt;br&gt;mTLS（クライアント証明書）＋Basic認証" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="client" target="workers" parent="1">
+    <mxCell id="e1" value="HTTPS&lt;br&gt;mTLS（クライアント証明書）＋Basic認証" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="client" target="workers" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e2" value="Cloudflare Tunnel&lt;br&gt;fetch (JWT / X-Origin-Verify stg)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="workers" target="cloudflared" parent="1">
+    <mxCell id="e2" value="Cloudflare Tunnel&lt;br&gt;fetch (JWT / X-Origin-Verify stg)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="workers" target="cloudflared" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e3" value="tunnel-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;verticalAlign=bottom;" edge="1" source="cloudflared" target="backend" parent="selfhost">
+    <mxCell id="e3" value="tunnel-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="cloudflared" target="backend" parent="selfhost">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e4" value="db-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="backend" target="db" parent="selfhost">
+    <mxCell id="e4" value="db-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="backend" target="db" parent="selfhost">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e5" value="mail-net&lt;br&gt;SMTP mailpit:1025" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="backend" target="mailpit" parent="selfhost">
+    <mxCell id="e5" value="mail-net&lt;br&gt;SMTP mailpit:1025" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="backend" target="mailpit" parent="selfhost">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
   </root>
@@ -165,10 +165,10 @@
       <mxGeometry x="40" y="50" width="200" height="90" as="geometry"/>
     </mxCell>
     <mxCell id="backend" value="backend コンテナ&lt;br&gt;Spring Boot（prodプロファイル）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="340" y="50" width="260" height="90" as="geometry"/>
+      <mxGeometry x="320" y="50" width="260" height="90" as="geometry"/>
     </mxCell>
     <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 18" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="selfhost">
-      <mxGeometry x="40" y="190" width="200" height="100" as="geometry"/>
+      <mxGeometry x="350" y="190" width="200" height="100" as="geometry"/>
     </mxCell>
     <mxCell id="sendgrid" value="SendGrid&lt;br&gt;外部SMTP配信サービス（実配送）" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;fontSize=14;" vertex="1" parent="1">
       <mxGeometry x="840" y="400" width="240" height="100" as="geometry"/>
@@ -176,19 +176,19 @@
     <mxCell id="note" value="※ コンテナ間通信はCoolifyが構築する用途別のDockerネットワーク（tunnel-net / db-net）経由で行う" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#666666;" vertex="1" parent="1">
       <mxGeometry x="140" y="700" width="660" height="40" as="geometry"/>
     </mxCell>
-    <mxCell id="e1" value="HTTPS&lt;br&gt;Cloudflare WAF（レート制限・ボット対策）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="client" target="workers" parent="1">
+    <mxCell id="e1" value="HTTPS&lt;br&gt;Cloudflare WAF（レート制限・ボット対策）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="client" target="workers" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e2" value="Cloudflare Tunnel&lt;br&gt;fetch (JWT / X-Origin-Verify prod)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="workers" target="cloudflared" parent="1">
+    <mxCell id="e2" value="Cloudflare Tunnel&lt;br&gt;fetch (JWT / X-Origin-Verify prod)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="workers" target="cloudflared" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e3" value="tunnel-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;verticalAlign=bottom;" edge="1" source="cloudflared" target="backend" parent="selfhost">
+    <mxCell id="e3" value="tunnel-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;verticalAlign=bottom;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="cloudflared" target="backend" parent="selfhost">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e4" value="db-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="backend" target="db" parent="selfhost">
+    <mxCell id="e4" value="db-net" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="backend" target="db" parent="selfhost">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e5" value="HTTPS API&lt;br&gt;メール送信（実配送）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;" edge="1" source="backend" target="sendgrid" parent="1">
+    <mxCell id="e5" value="HTTPS API&lt;br&gt;メール送信（実配送）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=12;edgeVersion=1;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="backend" target="sendgrid" parent="1">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
   </root>
