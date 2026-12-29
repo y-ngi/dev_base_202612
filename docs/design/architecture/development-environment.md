@@ -25,6 +25,7 @@
 - React Router v8（Cloudflare公式テンプレート、Hono は不採用）
 - Cloudflare Vite プラグインで SSR
 - `cf` CLI（Cloudflare 統一CLI、Wrangler後継）で開発・ビルド・デプロイ（`cf dev` / `cf build` / `cf deploy`）
+- Node.js **26**（LTS、2026年11月時点で残存サポート期間が最長）
 - OGP動的生成：React Router のリソースルートで `satori` を実装
 - `X-Origin-Verify` 付与：loader/action 内の `fetch()` 呼び出し時にヘッダーを付与
 - メディアプレイヤー：ルートレイアウトに常駐させ、ページ遷移をまたいで継続再生（具体的なプレイヤーライブラリは実装フェーズで選定）
@@ -32,13 +33,15 @@
 
 **バックエンド（APIサーバー）**
 - Spring Boot 4 / Spring Security（OAuth2 Resource Server構成）
-- Java 21+
+- Java **25**（LTS、次回LTSの Java 29 は2027年9月予定のため、現時点で残存サポート期間が最長）
 - 認証・認可：自社発行 JWT 形式 API キー検証 ＋ オリジン検証フィルター（`OncePerRequestFilter`）
 
 **データベース**
-- PostgreSQL 16+
+- PostgreSQL **19**（2026年11月リリースの最新メジャーバージョン、サポート終了2031年11月）
 - マイグレーション：Flyway（SQL手書き）
 - バックアップ：週次フル＋日次差分を指定NASフォルダへ格納
+
+> **バージョン選定方針**：Node.js / Java / PostgreSQL のいずれも、その時点で安定版として提供されている最新バージョンのうち、サポート残存期間が最長のものを採用する。
 
 ### ローカル開発環境（Dev Container）
 
@@ -58,9 +61,9 @@
 
 | サービス | 役割 | 起動コマンド | ポート |
 | :--- | :--- | :--- | :--- |
-| `frontend` | React Router（Cloudflare Vite プラグイン） | `cf dev` | `http://localhost:5173` |
-| `backend` | Spring Boot API（`@Profile("dev")`） | `./gradlew bootRun` | `http://localhost:8080` |
-| `db` | PostgreSQL（永続ボリューム付き、起動時にFlyway自動適用） | Compose起動時に自動 | `db:5432` |
+| `frontend` | React Router（Cloudflare Vite プラグイン、Node.js 26） | `cf dev` | `http://localhost:5173` |
+| `backend` | Spring Boot API（Java 25、`@Profile("dev")`） | `./gradlew bootRun` | `http://localhost:8080` |
+| `db` | PostgreSQL 19（永続ボリューム付き、起動時にFlyway自動適用） | Compose起動時に自動 | `db:5432` |
 
 **シークレット管理**
 - フロントエンド：`.dev.vars.example` をリポジトリにコミットし、各自 `.dev.vars` としてコピー。実値は共有パスワードマネージャー経由で配布。
