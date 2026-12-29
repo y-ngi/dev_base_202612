@@ -2,7 +2,7 @@
 
 ## 概要
 楽曲・著作権検索システムの環境区分（dev / stg / prod）、技術スタック、ローカル開発環境、運用上の決定事項を定義する共通アーキテクチャ構成書です。
-ローカル開発環境（`dev`）の詳細構成図は [system-architecture.drawio](./system-architecture.drawio) を参照してください。
+`dev` / `stg` / `prod` 各環境の詳細構成図は [system-architecture.drawio](./system-architecture.drawio)（同名ファイル内にシート `dev` / `stg` / `prod` として格納）を参照してください。
 
 ## 関連Issue
 - #1（議論の詳細・検討経緯はこちらを参照）
@@ -93,6 +93,11 @@
 
 - Spring Boot（Spring Mail）は `stg` / `prod` ともに同じ送信コードを使い、プロファイルごとに SMTP接続先（ホスト・ポート・認証情報）のみ切り替える。
 - `stg` 環境の Mailpit は社内確認用途のみのため、外部からの直接アクセスは想定しない（既存の自宅サーバー内ネットワークに閉じる）。
+
+**自宅サーバー（API/DB基盤）の構成**
+- 自宅サーバー上のコンテナは [Coolify](https://coolify.io/) でホスティング・デプロイ管理する（`backend` / `db` / `cloudflared` / Mailpitコンテナ〈`stg`のみ〉）。
+- `cloudflared`（Cloudflare Tunnel接続用コンテナ）を自宅サーバー側に常駐させ、Cloudflare Workers からのリクエストをアウトバウンド接続経由で `backend` へ中継する。
+- コンテナ間通信は役割ごとに専用の Docker ネットワークを構築して分離する（例：`tunnel-net`＝`cloudflared`↔`backend`、`db-net`＝`backend`↔`db`、`mail-net`＝`backend`↔Mailpit〈`stg`のみ〉）。`backend` はこれら複数のネットワークに参加するマルチホーム構成とする。
 
 ### 運用上の決定事項
 
