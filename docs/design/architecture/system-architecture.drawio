@@ -24,13 +24,16 @@
       <mxGeometry x="740" y="60" width="260" height="110" as="geometry"/>
     </mxCell>
     <mxCell id="cfauth" value="cf-auth&lt;br&gt;(永続ボリューム)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;fontSize=12;" vertex="1" parent="compose">
-      <mxGeometry x="90" y="260" width="200" height="90" as="geometry"/>
+      <mxGeometry x="40" y="260" width="180" height="90" as="geometry"/>
     </mxCell>
     <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 19" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=13;" vertex="1" parent="compose">
-      <mxGeometry x="430" y="260" width="220" height="110" as="geometry"/>
+      <mxGeometry x="260" y="260" width="200" height="110" as="geometry"/>
     </mxCell>
     <mxCell id="dbdata" value="db-data&lt;br&gt;(永続ボリューム)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;fontSize=12;" vertex="1" parent="compose">
-      <mxGeometry x="740" y="260" width="200" height="90" as="geometry"/>
+      <mxGeometry x="500" y="260" width="180" height="90" as="geometry"/>
+    </mxCell>
+    <mxCell id="mailpit" value="mailpit コンテナ&lt;br&gt;テスト用SMTPサーバー&lt;br&gt;Web UI: 8025" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;fontSize=13;" vertex="1" parent="compose">
+      <mxGeometry x="720" y="260" width="240" height="110" as="geometry"/>
     </mxCell>
     <mxCell id="e1" value="アタッチ" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;dashed=1;" edge="1" source="vscode1" target="frontend" parent="wsl2">
       <mxGeometry relative="1" as="geometry"/>
@@ -41,13 +44,16 @@
     <mxCell id="e3" value="fetch&lt;br&gt;(JWT / X-Origin-Verify)&lt;br&gt;localhost:8080" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" source="frontend" target="backend" parent="compose">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="e4" value="depends_on&lt;br&gt;db:5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="backend" target="db" parent="compose">
+    <mxCell id="e4" value="depends_on&lt;br&gt;db:5432" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="backend" target="db" parent="compose">
       <mxGeometry relative="1" as="geometry">
         <Array as="points">
-          <mxPoint x="870" y="220"/>
-          <mxPoint x="540" y="220"/>
+          <mxPoint x="818" y="220"/>
+          <mxPoint x="360" y="220"/>
         </Array>
       </mxGeometry>
+    </mxCell>
+    <mxCell id="e8" value="depends_on&lt;br&gt;SMTP mailpit:1025" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;exitX=0.7;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="backend" target="mailpit" parent="compose">
+      <mxGeometry relative="1" as="geometry"/>
     </mxCell>
     <mxCell id="e5" value="マウント" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;dashed=1;labelBackgroundColor=#ffffff;" edge="1" source="frontend" target="cfauth" parent="compose">
       <mxGeometry relative="1" as="geometry"/>
@@ -55,8 +61,8 @@
     <mxCell id="e6" value="マウント" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;dashed=1;labelBackgroundColor=#ffffff;" edge="1" source="db" target="dbdata" parent="compose">
       <mxGeometry relative="1" as="geometry"/>
     </mxCell>
-    <mxCell id="browser" value="Windows ブラウザ&lt;br&gt;localhost:5173" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;fontSize=13;" vertex="1" parent="host">
-      <mxGeometry x="470" y="770" width="220" height="70" as="geometry"/>
+    <mxCell id="browser" value="Windows ブラウザ&lt;br&gt;localhost:5173 ／ :8025 (mailpit)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;fontSize=13;" vertex="1" parent="host">
+      <mxGeometry x="440" y="770" width="280" height="70" as="geometry"/>
     </mxCell>
     <mxCell id="e7" value="ポートフォワード" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" source="browser" target="wsl2" parent="host">
       <mxGeometry relative="1" as="geometry"/>

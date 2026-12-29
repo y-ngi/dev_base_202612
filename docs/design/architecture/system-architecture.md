@@ -1,8 +1,8 @@
-# 開発環境アーキテクチャ仕様
+# システムアーキテクチャ仕様
 
 ## 概要
-楽曲・著作権検索システムの開発環境、およびステージング/本番への移行を見据えた共通アーキテクチャ構成を定義します。
-ローカル開発環境（`dev`）の詳細構成図は [development-environment.drawio](./development-environment.drawio) を参照してください。
+楽曲・著作権検索システムの環境区分（dev / stg / prod）、技術スタック、ローカル開発環境、運用上の決定事項を定義する共通アーキテクチャ構成書です。
+ローカル開発環境（`dev`）の詳細構成図は [system-architecture.drawio](./system-architecture.drawio) を参照してください。
 
 ## 関連Issue
 - #1（議論の詳細・検討経緯はこちらを参照）
@@ -17,7 +17,7 @@
 - `stg` / `prod` は Cloudflare Workers をWebフロントとし、APIは当面自宅サーバー（Cloudflare Tunnel）運用、将来的に Cloud Run（`asia-northeast1`）へコード変更なしで移行可能な構成とする。
 - API認証は環境別署名鍵による JWT API キーを利用し、`jti` 失効管理を行う。
 - オリジン検証は `X-Origin-Verify` を用いる。
-- ステージングは Cloudflare エッジ mTLS（クライアント証明書）でアクセス制限する。
+- ステージングは Cloudflare エッジ mTLS（クライアント証明書）に加え、Basic認証も二重でかけてアクセス制限する。
 
 ### 技術スタック
 
@@ -41,6 +41,11 @@
 - マイグレーション：Flyway（SQL手書き）
 - バックアップ：週次フル＋日次差分を指定NASフォルダへ格納
 
+**メール送信**
+- `dev` / `stg`：Mailpit（SMTPを受信して捕捉するだけのテスト用メールサーバー、実配送は行わない）
+- `prod`：SendGrid（実配送）
+- Spring Boot（Spring Mail）からは環境（プロファイル）ごとに接続先SMTPサーバーのみ切り替える。アプリケーションコードの変更は発生しない。
+
 > **バージョン選定方針**：Node.js / Java / PostgreSQL のいずれも、その時点で安定版として提供されている最新バージョンのうち、サポート残存期間が最長のものを採用する。
 
 ### ローカル開発環境（Dev Container）
@@ -52,7 +57,7 @@
 
 ```
 .devcontainer/
-├── docker-compose.yml        # frontend, backend, db の3サービスを共通定義
+├── docker-compose.yml        # frontend, backend, db, mailpit の4サービスを共通定義
 ├── frontend/
 │   └── devcontainer.json     # service: "frontend"、Node用拡張機能
 └── backend/
@@ -64,26 +69,48 @@
 | `frontend` | React Router（Cloudflare Vite プラグイン、Node.js 26） | `cf dev` | `http://localhost:5173` |
 | `backend` | Spring Boot API（Java 25、`@Profile("dev")`） | `./gradlew bootRun` | `http://localhost:8080` |
 | `db` | PostgreSQL 19（永続ボリューム付き、起動時にFlyway自動適用） | Compose起動時に自動 | `db:5432` |
+| `mailpit` | テスト用SMTPサーバー（送受信したメールをWeb UIで確認） | Compose起動時に自動 | SMTP: `mailpit:1025`、Web UI: `http://localhost:8025` |
+
+- `backend`（Spring Boot）は dev profile で SMTPホストを `mailpit` / ポート `1025` に設定し、送信したメールは実際には配送されず `mailpit` が捕捉する。開発者はブラウザで `http://localhost:8025` を開いて送受信内容を確認する。
 
 **シークレット管理**
 - フロントエンド：`.dev.vars.example` をリポジトリにコミットし、各自 `.dev.vars` としてコピー。実値は共有パスワードマネージャー経由で配布。
 - バックエンド：dev profileで起動時にJWT署名鍵を自動生成・インメモリ発行（開発用JWTは起動ログに出力）。
+
+### ステージング／本番環境（stg / prod）
+
+`dev` で確定した技術スタック（React Router / Spring Boot / PostgreSQL）をそのまま踏襲する。`stg` と `prod` の構成は基本的に同一とし、**差分はメール送信サーバーとアクセス制限のみ**とする。
+
+| 項目 | `stg` | `prod` |
+| :--- | :--- | :--- |
+| Web | Cloudflare Workers | Cloudflare Workers |
+| API | 自宅サーバー（Cloudflare Tunnel）／将来 Cloud Run | 自宅サーバー（Cloudflare Tunnel）／将来 Cloud Run |
+| DB | PostgreSQL 19 | PostgreSQL 19 |
+| **メール送信** | **Mailpit**（自宅サーバー側 Docker Compose にコンテナを追加し、Spring Boot（stgプロファイル）から SMTP接続。実配送は行わず、送信内容の確認のみ） | **SendGrid**（実配送、APIキーはデプロイ先のシークレット管理機能で保管） |
+| **アクセス制限** | **Cloudflare エッジ mTLS（クライアント証明書）＋ Basic認証の二重**。Basic認証は Cloudflare Workers（Web）側のミドルウェアで実装し、API（自宅サーバー）側は既存の mTLS 単独で保護する | Cloudflare WAF（レート制限・ボット対策） |
+| API認証 | 環境別署名鍵による JWT API キー（`jti` 失効管理） | 環境別署名鍵による JWT API キー（`jti` 失効管理） |
+| オリジン検証 | `X-Origin-Verify`（stg専用値） | `X-Origin-Verify`（prod専用値） |
+
+- Spring Boot（Spring Mail）は `stg` / `prod` ともに同じ送信コードを使い、プロファイルごとに SMTP接続先（ホスト・ポート・認証情報）のみ切り替える。
+- `stg` 環境の Mailpit は社内確認用途のみのため、外部からの直接アクセスは想定しない（既存の自宅サーバー内ネットワークに閉じる）。
 
 ### 運用上の決定事項
 
 1. **移行基準**（自宅サーバー → Cloud Run）：トラフィック量・コストは重視せず、「有料・商用サービスとしてローンチするか」が主トリガー。最終判断は裁量による。
 2. **認証鍵運用**：デプロイ先のシークレット管理機能（Cloudflare Secrets等）を利用（`.env` は使わない）。ローテーションはスケジュールスクリプトで自動化。緊急失効の発動条件・実行方法は別途要設計。
 3. **`X-Origin-Verify`**：`dev` / `stg` / `prod` で値を分離。配布・更新は各プラットフォームのSecrets機能経由の手動管理。ローテーションは年1回＋漏えい時即時更新。
-4. **ステージングmTLS**：Cloudflareのクライアント証明書発行機能を利用（自己署名CAは避ける）。少人数利用を想定し、初期構築コストをかけてでも以降は自動更新される仕組みを優先。
+4. **ステージングmTLS＋Basic認証**：Cloudflareのクライアント証明書発行機能を利用（自己署名CAは避ける）。加えて Cloudflare Workers 側のミドルウェアで Basic認証を実装し、mTLSとの二重でアクセス制限する。少人数利用を想定し、初期構築コストをかけてでも以降は自動更新される仕組みを優先。
 5. **DB運用**：データは消失すると致命的な重要度。週次フルバックアップ＋日次差分バックアップを指定NASフォルダへ格納。マイグレーションはFlyway（SQL手書き）。
 6. **ローカル開発標準**：`.env.example` をリポジトリに入れ、実値は共有パスワードマネージャー経由で配布。開発機スペックは特に規定しない。
 7. **観測性**：アラート通知先はSlack。最優先で検知するのはサーバーダウン・不正アクセス兆候・アプリケーションエラー。ログ保持は基本3ヶ月、商用サービス化後は月次で前月分をNASへバックアップ。
 8. **API契約**：外部開発者向け公開は招待制（申請対応）。レート制限は大まかでよい。バージョニングはURLパス方式（例: `/v1/...`）。
+9. **メール送信サーバー**：`dev` / `stg` は Mailpit（実配送なし、確認用）、`prod` は SendGrid（実配送）。アプリケーションコードは環境間で共通化し、SMTP接続先のみプロファイルで切り替える。
 
 ### 構築順序
 
-1. Dev Container 環境構築（frontend / backend / db）
+1. Dev Container 環境構築（frontend / backend / db / mailpit）
 2. PostgreSQL スキーマ（Flyway DDL）作成
-3. Spring Boot バックエンド実装
+3. Spring Boot バックエンド実装（メール送信機能を含む）
 4. React Router（Cloudflare Vite プラグイン）フロントエンド実装
-5. ステージング環境デプロイと mTLS 適用
+5. ステージング環境デプロイ、mTLS＋Basic認証適用、Mailpitコンテナ構築
+6. 本番環境デプロイ、SendGrid連携
