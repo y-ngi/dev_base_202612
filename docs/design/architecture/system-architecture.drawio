@@ -29,7 +29,7 @@
     <mxCell id="cfauth" value="cf-auth&lt;br&gt;(永続ボリューム)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;fontSize=13;" vertex="1" parent="compose">
       <mxGeometry x="60" y="230" width="180" height="100" as="geometry"/>
     </mxCell>
-    <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 19" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="compose">
+    <mxCell id="db" value="db コンテナ&lt;br&gt;PostgreSQL 18" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#f8cecc;fontSize=14;" vertex="1" parent="compose">
       <mxGeometry x="300" y="230" width="200" height="110" as="geometry"/>
     </mxCell>
     <mxCell id="dbdata" value="db-data&lt;br&gt;(永続ボリューム)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;fillColor=#e1d5e7;fontSize=13;" vertex="1" parent="compose">

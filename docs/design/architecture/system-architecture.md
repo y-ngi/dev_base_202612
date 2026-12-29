@@ -37,7 +37,7 @@
 - 認証・認可：自社発行 JWT 形式 API キー検証 ＋ オリジン検証フィルター（`OncePerRequestFilter`）
 
 **データベース**
-- PostgreSQL **19**（2026年11月リリースの最新メジャーバージョン、サポート終了2031年11月）
+- PostgreSQL **18**（サポート終了2030年11月。19は2026年11月リリース直後で安定性が未検証のため、採用は見送り）
 - マイグレーション：Flyway（SQL手書き）
 - バックアップ：週次フル＋日次差分を指定NASフォルダへ格納
 
@@ -46,7 +46,7 @@
 - `prod`：SendGrid（実配送）
 - Spring Boot（Spring Mail）からは環境（プロファイル）ごとに接続先SMTPサーバーのみ切り替える。アプリケーションコードの変更は発生しない。
 
-> **バージョン選定方針**：Node.js / Java / PostgreSQL のいずれも、その時点で安定版として提供されている最新バージョンのうち、サポート残存期間が最長のものを採用する。
+> **バージョン選定方針**：Node.js / Java / PostgreSQL のいずれも、その時点で安定版として提供されている最新バージョンのうち、サポート残存期間が最長のものを採用する。ただし、リリース直後（概ね数ヶ月以内）で安定性が実績として確認できないバージョンは見送り、1つ前の安定版を採用する（例：PostgreSQL 19はリリース直後のためPostgreSQL 18を採用）。
 
 ### ローカル開発環境（Dev Container）
 
@@ -68,7 +68,7 @@
 | :--- | :--- | :--- | :--- |
 | `frontend` | React Router（Cloudflare Vite プラグイン、Node.js 26） | `cf dev` | `http://localhost:5173` |
 | `backend` | Spring Boot API（Java 25、`@Profile("dev")`） | `./gradlew bootRun` | `http://localhost:8080` |
-| `db` | PostgreSQL 19（永続ボリューム付き、起動時にFlyway自動適用） | Compose起動時に自動 | `db:5432` |
+| `db` | PostgreSQL 18（永続ボリューム付き、起動時にFlyway自動適用） | Compose起動時に自動 | `db:5432` |
 | `mailpit` | テスト用SMTPサーバー（送受信したメールをWeb UIで確認） | Compose起動時に自動 | SMTP: `mailpit:1025`、Web UI: `http://localhost:8025` |
 
 - `backend`（Spring Boot）は dev profile で SMTPホストを `mailpit` / ポート `1025` に設定し、送信したメールは実際には配送されず `mailpit` が捕捉する。開発者はブラウザで `http://localhost:8025` を開いて送受信内容を確認する。
@@ -85,7 +85,7 @@
 | :--- | :--- | :--- |
 | Web | Cloudflare Workers | Cloudflare Workers |
 | API | 自宅サーバー（Cloudflare Tunnel）／将来 Cloud Run | 自宅サーバー（Cloudflare Tunnel）／将来 Cloud Run |
-| DB | PostgreSQL 19 | PostgreSQL 19 |
+| DB | PostgreSQL 18 | PostgreSQL 18 |
 | **メール送信** | **Mailpit**（自宅サーバー側 Docker Compose にコンテナを追加し、Spring Boot（stgプロファイル）から SMTP接続。実配送は行わず、送信内容の確認のみ） | **SendGrid**（実配送、APIキーはデプロイ先のシークレット管理機能で保管） |
 | **アクセス制限** | **Cloudflare エッジ mTLS（クライアント証明書）＋ Basic認証の二重**。Basic認証は Cloudflare Workers（Web）側のミドルウェアで実装し、API（自宅サーバー）側は既存の mTLS 単独で保護する | Cloudflare WAF（レート制限・ボット対策） |
 | API認証 | 環境別署名鍵による JWT API キー（`jti` 失効管理） | 環境別署名鍵による JWT API キー（`jti` 失効管理） |
