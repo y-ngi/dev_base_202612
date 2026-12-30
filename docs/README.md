@@ -1,39 +1,47 @@
 # ドキュメント格納ルール
 
-このディレクトリには、**確定した仕様**のみを格納します。議論の経緯や意思決定の検討内容は
-GitHub Issue 側に残し、ここには結論のみを記載してください。
+このディレクトリには、仕様・設計・運用に関する文書を格納します。
+実装に先立って設計を記載し、実装・テストで見直した内容も反映します。
+検討案や判断の経緯は GitHub Issue に残し、ここには採用する内容を記載してください。
+
+どの文書を継続して保守するか、変更仕様書（SPEC）をいつ作るかは、[開発ルール](./operations/development-rules.md) を参照してください。
 
 ## ディレクトリ構成
 
 ```
 docs/
-├── design/
-│   ├── architecture/   # システム全体の共通基盤設計（アーキテクチャ全体像、技術選定など）
-│   └── features/       # 個別機能ごとの設計仕様（機能単位でサブディレクトリを作成）
-├── api/                 # 確定したAPI仕様
-└── operations/          # 確定した運用・デプロイ手順
+├── architecture/   # システム全体（システム概要、非機能要件、アーキテクチャ、共通設計）
+├── domain/         # ドメイン定義（業務領域ごとの用語・境界・業務ルール・不変条件）
+├── database/       # DB設計方針、スキーマ設計（DBML）
+├── api/            # API仕様（OpenAPI / JSON Schema）
+├── operations/     # 運用設計・運用手順、開発ルール
+└── specs/          # 変更仕様書（変更ごとにサブディレクトリを作成）
 ```
 
-- `design/architecture/`: システム全体に関わる共通基盤の設計（アーキテクチャ、技術選定など）を置きます。
-- `design/features/<feature-name>/`: 個別機能の設計仕様を機能ごとのサブディレクトリにまとめます。
-  （例: `design/features/user-auth/overview.md`）
-- `api/`: 確定したAPI仕様を置きます。
-- `operations/`: 確定した運用・デプロイ手順を置きます。
+- `architecture/`: システム概要書（`overview.md`）、非機能要件定義書（`non-functional.md`）、アーキテクチャ設計書、共通設計書を置きます。
+- `domain/`: ドメイン定義書を業務領域ごとのファイルに分けて置きます（例: `domain/order.md`）。
+- `database/`: DB設計方針とスキーマ設計を置きます。先にDBMLを更新し、テーブル構成や関連をレビューしてからマイグレーションを作成します。
+- `api/`: API仕様を置きます。実装前にOpenAPIなどで入出力やエラー応答を定義します。
+- `operations/`: 運用設計・運用手順、開発ルールを置きます。
+- `specs/issue<番号>-<英語要約>/`: 変更仕様書（`spec.md`）と、その補足資料・案件文書を置きます。
+  （例: `specs/issue123-order-cancel-refund/spec.md`）
+
+`specs/` 配下の文書は対象Issueの完了後に更新しません。それ以外の文書は、常に最新の状態に保ちます。
 
 ## ファイル形式
 
-- Markdown (`.md`) または drawio (`.drawio`)
-- drawio図の作成・編集は drawio MCPサーバー経由で行うことを前提とします。
+- Git には、テキストで差分管理できるファイル（Markdown、drawio、OpenAPI、DBML など）のみを置きます。画面キャプチャなどの画像は、Issue や PR に添付してください。
+- ER図はDBMLから生成します。手作業で作成する図には drawio (`.drawio`) を使い、作成・編集は drawio MCPサーバー経由で行います。
 - `.drawio` ファイルは対応する `.md` ファイルと同じディレクトリに置き、Markdown側から相対パスで参照します。
 
 ## 命名規則
 
 - ファイル名・ディレクトリ名は英小文字 + ハイフン区切り（kebab-case）とします。
-  例: `design/features/user-auth/overview.md`
+  例: `specs/issue123-order-cancel-refund/business-flow.drawio`
 
 ## ドキュメントの必須フォーマット
 
-すべてのドキュメントは以下の構成に従います。詳細な議論・検討経緯は本文に書かず、
+Markdown ドキュメントは以下の構成に従います。詳細な議論・検討経緯は本文に書かず、
 関連するGitHub Issueへのリンクを記載してください。
 
 ```markdown
@@ -46,7 +54,7 @@ docs/
 - #123（議論の詳細・検討経緯はこちらを参照）
 
 ## 仕様
-（確定した内容本体）
+（仕様・設計・手順の本文）
 ```
 
 ## Issue運用ルール
