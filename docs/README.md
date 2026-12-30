@@ -3,41 +3,40 @@
 このディレクトリには、**確定した仕様**のみを格納します。議論の経緯や意思決定の検討内容は
 GitHub Issue 側に残し、ここには結論のみを記載してください。
 
+どの文書を継続して保守するか、変更仕様書（SPEC）をいつ作るかは、[開発ルール](./operations/development-rules.md) を参照してください。
+
 ## ディレクトリ構成
 
 ```
 docs/
-├── design/
-│   ├── architecture/   # システム全体の共通基盤設計（アーキテクチャ全体像、技術選定など）
-│   ├── domain/         # ドメイン定義（用語・境界・不変条件）
-│   └── features/       # 個別機能ごとの設計仕様（機能単位でサブディレクトリを作成）
-├── api/                 # 確定したAPI仕様
-└── operations/          # 確定した運用・デプロイ手順、開発ルール
+├── architecture/   # システム全体（システム概要、非機能要件、アーキテクチャ、共通設計）
+├── domain/         # ドメイン定義（業務領域ごとの用語・境界・業務ルール・不変条件）
+├── database/       # DB設計方針、DBから生成したDBML
+├── api/            # 確定したAPI仕様（OpenAPI / JSON Schema）
+├── operations/     # 運用設計・運用手順、開発ルール
+└── specs/          # 変更仕様書（変更ごとにサブディレクトリを作成）
 ```
 
-- `design/architecture/`: システム全体に関わる共通基盤の設計（アーキテクチャ、技術選定など）を置きます。
-- `design/features/<feature-name>/`: 個別機能の設計仕様を機能ごとのサブディレクトリにまとめます。
-  （例: `design/features/user-auth/overview.md`）
+- `architecture/`: システム概要書（`overview.md`）、非機能要件定義書（`non-functional.md`）、アーキテクチャ設計書、共通設計書を置きます。
+- `domain/`: ドメイン定義書を業務領域ごとのファイルに分けて置きます（例: `domain/order.md`）。
+- `database/`: DB設計方針を置きます。ER図・テーブル一覧は、手で書かずにDBから生成したDBMLを置きます。
 - `api/`: 確定したAPI仕様を置きます。
-- `operations/`: 確定した運用・デプロイ手順、開発ルールを置きます。
-- `design/domain/`: ドメイン定義（用語・境界・不変条件）を置きます。
+- `operations/`: 運用設計・運用手順、開発ルールを置きます。
+- `specs/issue<番号>-<英語要約>/`: 変更仕様書（`spec.md`）と、その補足資料・案件文書を置きます。
+  （例: `specs/issue123-order-cancel-refund/spec.md`）
 
-## 保守区分
-
-ドキュメントは保守方針で A（常に最新）/ C（作成時点限り）に分類します。
-C区分の文書は冒頭に作成日・対象Issueと「最新でない可能性あり」を明記してください。
-区分の定義と各文書の置き場は [開発ルール](./operations/development-rules.md) を参照してください。
+`specs/` 配下の文書は対象Issueの完了後に更新しません。それ以外の文書は、常に最新の状態に保ちます。
 
 ## ファイル形式
 
-- Markdown (`.md`) または drawio (`.drawio`)
-- drawio図の作成・編集は drawio MCPサーバー経由で行うことを前提とします。
+- Git には、テキストで差分管理できるファイル（Markdown、drawio、OpenAPI、DBML など）のみを置きます。画面キャプチャなどの画像は、Issue や PR に添付してください。
+- 図は drawio (`.drawio`) で作成します。drawio図の作成・編集は drawio MCPサーバー経由で行うことを前提とします。
 - `.drawio` ファイルは対応する `.md` ファイルと同じディレクトリに置き、Markdown側から相対パスで参照します。
 
 ## 命名規則
 
 - ファイル名・ディレクトリ名は英小文字 + ハイフン区切り（kebab-case）とします。
-  例: `design/features/user-auth/overview.md`
+  例: `specs/issue123-order-cancel-refund/business-flow.drawio`
 
 ## ドキュメントの必須フォーマット
 

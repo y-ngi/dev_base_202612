@@ -13,24 +13,27 @@ description: このリポジトリにおけるドキュメント（docs/配下�
 
 ## 格納先の判断基準
 
-- システム全体に関わる共通基盤の設計（アーキテクチャ全体像、技術選定など）
-  → `docs/design/architecture/`
-- 個別機能の設計仕様
-  → `docs/design/features/<feature-name>/`（機能ごとにサブディレクトリを作成）
-- ドメイン定義（用語・境界・不変条件）
-  → `docs/design/domain/`
-- 確定したAPI仕様
+- システム全体の文書（システム概要、非機能要件、アーキテクチャ全体像・技術選定、共通設計）
+  → `docs/architecture/`
+- ドメイン定義（業務領域ごとの用語・境界・業務ルール・不変条件）
+  → `docs/domain/<業務領域名>.md`
+- DB設計方針、DBから生成したDBML
+  → `docs/database/`
+- 確定したAPI仕様（OpenAPI / JSON Schema）
   → `docs/api/`
-- 確定した運用・デプロイ手順、開発ルール
+- 確定した運用設計・運用手順、開発ルール
   → `docs/operations/`
+- 変更仕様書（SPEC）と、その補足資料・案件文書
+  → `docs/specs/issue<番号>-<英語要約>/`（入口は `spec.md`）
 
-保守区分（A: 常に最新 / C: 作成時点限り）と開発方式は
-`docs/operations/development-rules.md` を参照すること。C区分の文書は冒頭に作成日・対象Issueと
-「最新でない可能性あり」を明記する。
+機能単位の仕様書（機能設計書など）は作らない。継続して保守する文書、SPECを作成する条件・記載項目は
+`docs/operations/development-rules.md` を参照すること。`docs/specs/` 配下の文書は、対象Issueの完了後に
+書き換えない。
 
 ## ファイル形式・命名規則
 
-- 形式は Markdown (`.md`) または drawio (`.drawio`) のみ。
+- Git に置くのは、テキストで差分管理できるファイル（Markdown、drawio、OpenAPI、DBML など）のみ。
+  画面キャプチャなどの画像は Issue や PR に添付するよう案内する。
 - drawio図の作成・編集は drawio MCPサーバー経由で行う(MCP未接続の場合は新規作成・編集をせず、
   ユーザーに drawio MCPサーバーへの接続を促す)。
 - `.drawio` ファイルは対応する `.md` ファイルと同じディレクトリに置き、Markdown側から相対パスで参照する。
@@ -62,5 +65,5 @@ description: このリポジトリにおけるドキュメント（docs/配下�
   必ず GitHub Issue を起票し、意思決定の流れ（検討案・判断理由・結論）をIssueに記録すること。
 - `docs/` の仕様書には議論の概要のみを簡潔に記載し、詳細な意思決定プロセスは必ず関連Issueへの
   参照でトレースできる状態にすること。
-- 既存のディレクトリ構成（`architecture` / `domain` / `features` / `api` / `operations`）を変更・追加する
+- 既存のディレクトリ構成（`architecture` / `domain` / `database` / `api` / `operations` / `specs`）を変更・追加する
   場合は、必ずユーザーに確認を取ること。
