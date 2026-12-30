@@ -1,7 +1,7 @@
 # ローカル開発環境（Dev Container）構築手順
 
 ## 概要
-`docs/architecture/system-architecture.md` で確定したローカル開発環境（Dev Container frontend/backend分離構成）を、再現性確保のためスクリプトではなく手作業で構築する手順を定めます。
+`docs/architecture/system-architecture.md` で定めたローカル開発環境（Dev Container frontend/backend分離構成）を、再現性確保のためスクリプトではなく手作業で構築する手順を定めます。
 
 ## 関連Issue
 
