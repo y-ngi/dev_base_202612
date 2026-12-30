@@ -14,13 +14,13 @@
   - 開発の集約ブランチ。日々の開発作業はここに集約する。
 - 作業ブランチ（feature branch）
   - `develop` から分岐する。
-  - ブランチ名は `issue<Issue番号>-<英語要約（kebab-case）>` の形式とする。
-    - 例: `issue1-add-dev-container-setup`
+  - ブランチ名は `feature/issue<Issue番号>-<英語要約（kebab-case）>` の形式とする。
+    - 例: `feature/issue1-add-dev-container-setup`
 
 ### フロー
 
 1. GitHub Issue を起票する（意思決定の経緯・検討内容はIssueに記録する）。
-2. `develop` から `issue<番号>-<英語要約>` 形式の作業ブランチを作成する。
+2. `develop` から `feature/issue<番号>-<英語要約>` 形式の作業ブランチを作成する。
 3. 作業ブランチで実装・修正を行い、`develop` 宛にPull Requestを作成する。
 4. レビュー承認後、**Squash merge** で `develop` にマージする。
 5. リリースしたいタイミングで `develop` → `main` のPull Requestを作成し、マージする（都度ではなく任意のタイミングで実施）。
