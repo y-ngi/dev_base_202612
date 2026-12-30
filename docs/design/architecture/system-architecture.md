@@ -5,6 +5,7 @@
 `dev` / `stg` / `prod` 各環境の詳細構成図は [system-architecture.drawio](./system-architecture.drawio)（同名ファイル内にシート `dev` / `stg` / `prod` として格納）を参照してください。
 
 ## 関連Issue
+
 - #1（議論の詳細・検討経緯はこちらを参照）
 
 ## 仕様
@@ -22,6 +23,7 @@
 ### 技術スタック
 
 **フロントエンド（WebApp）**
+
 - React Router v8（Cloudflare公式テンプレート、Hono は不採用）
 - Cloudflare Vite プラグインで SSR
 - `cf` CLI（Cloudflare 統一CLI、Wrangler後継）で開発・ビルド・デプロイ（`cf dev` / `cf build` / `cf deploy`）
@@ -32,16 +34,19 @@
 - 採用理由：OGP・SEO対応を優先しつつ Cloudflare Workers 上での実行を前提とするため。接着パッケージ（Hono連携）への依存を避け、公式サポート範囲内で完結させる。
 
 **バックエンド（APIサーバー）**
+
 - Spring Boot 4 / Spring Security（OAuth2 Resource Server構成）
 - Java **25**（LTS、次回LTSの Java 29 は2027年9月予定のため、現時点で残存サポート期間が最長）
 - 認証・認可：自社発行 JWT 形式 API キー検証 ＋ オリジン検証フィルター（`OncePerRequestFilter`）
 
 **データベース**
+
 - PostgreSQL **18**（サポート終了2030年11月。19は2026年11月リリース直後で安定性が未検証のため、採用は見送り）
 - マイグレーション：Flyway（SQL手書き）
 - バックアップ：週次フル＋日次差分を指定NASフォルダへ格納
 
 **メール送信**
+
 - `dev` / `stg`：Mailpit（SMTPを受信して捕捉するだけのテスト用メールサーバー、実配送は行わない）
 - `prod`：SendGrid（実配送）
 - Spring Boot（Spring Mail）からは環境（プロファイル）ごとに接続先SMTPサーバーのみ切り替える。アプリケーションコードの変更は発生しない。
@@ -74,6 +79,7 @@
 - `backend`（Spring Boot）は dev profile で SMTPホストを `mailpit` / ポート `1025` に設定し、送信したメールは実際には配送されず `mailpit` が捕捉する。開発者はブラウザで `http://localhost:8025` を開いて送受信内容を確認する。
 
 **シークレット管理**
+
 - フロントエンド：`.dev.vars.example` をリポジトリにコミットし、各自 `.dev.vars` としてコピー。実値は共有パスワードマネージャー経由で配布。
 - バックエンド：dev profileで起動時にJWT署名鍵を自動生成・インメモリ発行（開発用JWTは起動ログに出力）。
 
@@ -95,6 +101,7 @@
 - `stg` 環境の Mailpit は社内確認用途のみのため、外部からの直接アクセスは想定しない（既存の自宅サーバー内ネットワークに閉じる）。
 
 **自宅サーバー（API/DB基盤）の構成**
+
 - 自宅サーバー上のコンテナは [Coolify](https://coolify.io/) でホスティング・デプロイ管理する（`backend` / `db` / `cloudflared` / Mailpitコンテナ〈`stg`のみ〉）。
 - `cloudflared`（Cloudflare Tunnel接続用コンテナ）を自宅サーバー側に常駐させ、Cloudflare Workers からのリクエストをアウトバウンド接続経由で `backend` へ中継する。
 - コンテナ間通信は役割ごとに専用の Docker ネットワークを構築して分離する（例：`tunnel-net`＝`cloudflared`↔`backend`、`db-net`＝`backend`↔`db`、`mail-net`＝`backend`↔Mailpit〈`stg`のみ〉）。`backend` はこれら複数のネットワークに参加するマルチホーム構成とする。
