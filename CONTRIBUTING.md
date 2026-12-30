@@ -29,7 +29,7 @@
 1. GitHub Issue を起票する（意思決定の経緯・検討内容はIssueに記録する）。
 2. `develop` から `feature/issue<番号>-<英語要約>` 形式の作業ブランチを作成する。
 3. 作業ブランチで実装・修正を行い、`develop` 宛にPull Requestを作成する。
-4. レビュー後、**Squash merge** で `develop` にマージする。単独開発時は [セルフレビュー運用ルール](docs/operations/self-review-checklist.md) に従う。
+4. レビュー後、**Squash merge** で `develop` にマージする。マージ前に、PR作成者は [セルフレビュー運用ルール](docs/operations/self-review-checklist.md) に従ってセルフレビューを行う。
 5. リリースしたいタイミングで `develop` → `main` のPull Requestを作成し、マージする（都度ではなく任意のタイミングで実施）。
 
 本番の緊急修正は、`main` から `hotfix/issue<番号>-<英語要約>` を作成して `main` 宛にPull Requestを作成する。
