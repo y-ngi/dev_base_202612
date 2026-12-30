@@ -9,16 +9,26 @@ GitHub Issue 側に残し、ここには結論のみを記載してください�
 docs/
 ├── design/
 │   ├── architecture/   # システム全体の共通基盤設計（アーキテクチャ全体像、技術選定など）
+│   ├── domain/         # ドメイン定義（用語・境界・不変条件）
+│   ├── adr/            # 設計判断の結論（ADR）
 │   └── features/       # 個別機能ごとの設計仕様（機能単位でサブディレクトリを作成）
 ├── api/                 # 確定したAPI仕様
-└── operations/          # 確定した運用・デプロイ手順
+└── operations/          # 確定した運用・デプロイ手順、開発ルール
 ```
 
 - `design/architecture/`: システム全体に関わる共通基盤の設計（アーキテクチャ、技術選定など）を置きます。
 - `design/features/<feature-name>/`: 個別機能の設計仕様を機能ごとのサブディレクトリにまとめます。
   （例: `design/features/user-auth/overview.md`）
 - `api/`: 確定したAPI仕様を置きます。
-- `operations/`: 確定した運用・デプロイ手順を置きます。
+- `operations/`: 確定した運用・デプロイ手順、開発ルールを置きます。
+- `design/domain/`: ドメイン定義（用語・境界・不変条件）を置きます。
+- `design/adr/`: 設計判断の結論（ADR）を `NNNN-<title>.md` の連番で置きます。
+
+## 保守区分
+
+ドキュメントは保守方針で A（常に最新）/ B（決定時点の記録）/ C（作成時点限り）に分類します。
+C区分の文書は冒頭に作成日・対象Issueと「最新でない可能性あり」を明記してください。
+区分の定義と各文書の置き場は [開発ルール](./operations/development-rules.md) を参照してください。
 
 ## ファイル形式
 

@@ -17,10 +17,18 @@ description: このリポジトリにおけるドキュメント（docs/配下�
   → `docs/design/architecture/`
 - 個別機能の設計仕様
   → `docs/design/features/<feature-name>/`（機能ごとにサブディレクトリを作成）
+- ドメイン定義（用語・境界・不変条件）
+  → `docs/design/domain/`
+- 設計判断の結論（ADR、連番）
+  → `docs/design/adr/`
 - 確定したAPI仕様
   → `docs/api/`
-- 確定した運用・デプロイ手順
+- 確定した運用・デプロイ手順、開発ルール
   → `docs/operations/`
+
+保守区分（A: 常に最新 / B: 決定時点の記録 / C: 作成時点限り）と開発方式は
+`docs/operations/development-rules.md` を参照すること。C区分の文書は冒頭に作成日・対象Issueと
+「最新でない可能性あり」を明記する。
 
 ## ファイル形式・命名規則
 
@@ -56,5 +64,5 @@ description: このリポジトリにおけるドキュメント（docs/配下�
   必ず GitHub Issue を起票し、意思決定の流れ（検討案・判断理由・結論）をIssueに記録すること。
 - `docs/` の仕様書には議論の概要のみを簡潔に記載し、詳細な意思決定プロセスは必ず関連Issueへの
   参照でトレースできる状態にすること。
-- 既存のディレクトリ構成（`architecture` / `features` / `api` / `operations`）を変更・追加する
+- 既存のディレクトリ構成（`architecture` / `domain` / `adr` / `features` / `api` / `operations`）を変更・追加する
   場合は、必ずユーザーに確認を取ること。
