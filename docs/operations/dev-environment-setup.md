@@ -4,6 +4,7 @@
 `docs/design/architecture/system-architecture.md` で確定したローカル開発環境（Dev Container frontend/backend分離構成）を、再現性確保のためスクリプトではなく手作業で構築する手順を定めます。
 
 ## 関連Issue
+
 - #1（議論の詳細・検討経緯はこちらを参照）
 
 ## 仕様
