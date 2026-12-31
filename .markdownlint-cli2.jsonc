@@ -11,5 +11,6 @@
     "MD040": false
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules", ".venv", "temp/**"]
+  // PR テンプレートは PR 本文の見出し（##）から始めるため、先頭行を h1 にする MD041 に合わない。対象から外す
+  "ignores": ["node_modules", ".venv", "temp/**", ".github/pull_request_template.md", ".github/PULL_REQUEST_TEMPLATE/**"]
 }

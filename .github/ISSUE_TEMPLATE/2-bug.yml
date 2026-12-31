@@ -1,0 +1,65 @@
+name: バグ
+description: 期待どおりに動かない
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        受け入れ条件と置き換える要件 ID は、要件の合意（B）までに書きます（開発ルール 11.2 節・12.1 節）。
+        修正は再現テストから始めます。
+  - type: textarea
+    id: symptom
+    attributes:
+      label: 起きている事象
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待する動作
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: 発生した環境
+      description: 本番・検証・開発のどれか、バージョン、ブラウザなど
+    validations:
+      required: true
+  - type: dropdown
+    id: urgency
+    attributes:
+      label: 緊急度（hotfix の要否）
+      options:
+        - 通常（develop で修正し、次のリリースに含める）
+        - 緊急（main から hotfix ブランチを作って修正し、すぐにリリースする）
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: Given-When-Then 形式で書き、要件 ID（`issue<この Issue の番号>-R<連番>`）を付ける
+      placeholder: |
+        - issue123-R01：Given ...、When ...、Then ...
+  - type: textarea
+    id: replaces
+    attributes:
+      label: 置き換える要件 ID
+      description: 既存の要件そのものが誤っていた場合に書く（開発ルール 12.5 節）。なければ「なし」
+      placeholder: issue98-R03

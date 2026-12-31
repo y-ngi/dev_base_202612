@@ -1,0 +1,31 @@
+name: 保守・改善
+description: 振る舞いを変えない、コード・設定の変更（設定、CI、依存関係、リファクタリング）
+labels: ["maintenance"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        振る舞いが変わる場合は「要求・機能追加」を、文書だけを変える場合は「文書」を使います（開発ルール 12.1 節）。
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的
+    validations:
+      required: true
+  - type: textarea
+    id: tasks
+    attributes:
+      label: 作業内容
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+    validations:
+      required: true
+  - type: textarea
+    id: docs
+    attributes:
+      label: 更新する継続管理文書
+      description: 開発ルール 4.1 節の文書のうち、更新するもの。なければ「なし」

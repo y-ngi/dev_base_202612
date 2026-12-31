@@ -1,0 +1,69 @@
+name: 要求・機能追加
+description: 振る舞いが変わる変更（機能の追加・変更）
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        起票時に必須なのは「背景・目的」と「変更内容」だけです。ほかの項目は、要件の合意（B）までに書きます（開発ルール 11.2 節・12.1 節）。
+        合意した後に内容を変えた場合は、本文を最新の内容に書き換え、何をなぜ変えたかをコメントに残します（開発ルール 12.4 節）。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景・目的
+      description: 解決したい課題と、期待する効果
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: 依頼者
+      description: 要求を出した人（業務担当者、顧客など）。任意
+  - type: textarea
+    id: change
+    attributes:
+      label: 変更内容（現状 → 変更後）
+      description: 今どうなっていて、どう変えたいか
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 変更範囲
+      description: 対象と対象外
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 受け入れ条件
+      description: Given-When-Then 形式で書き、要件 ID（`issue<この Issue の番号>-R<連番>`）を付ける
+      placeholder: |
+        - issue123-R01：Given ...、When ...、Then ...
+  - type: textarea
+    id: replaces
+    attributes:
+      label: 置き換える要件 ID
+      description: 過去の Issue の要件の振る舞いを変える場合に書く（開発ルール 12.5 節）。なければ「なし」
+      placeholder: issue98-R03
+  - type: checkboxes
+    id: spec
+    attributes:
+      label: SPEC の作成条件（開発ルール 4.2 節）
+      description: 1つでも当てはまれば SPEC を作る。どれにも当てはまらなければ、次の「設計の要点」を書く
+      options:
+        - label: 業務ルール・不変条件・状態遷移が変わる（値だけの変更を除く）
+        - label: DB スキーマが変わる
+        - label: API・外部連携の約束事が変わる
+        - label: 認証・認可・決済・個人情報に関わる
+        - label: 複数の画面・機能にまたがる
+        - label: 業務担当者や顧客など、開発者以外との合意が必要
+        - label: 脅威の洗い出しが必要な変更（開発ルール 7章）に当てはまる
+  - type: textarea
+    id: design
+    attributes:
+      label: 設計の要点（SPEC を作らない場合）
+      description: 影響範囲、関係する業務領域の境界、テスト観点
+  - type: textarea
+    id: docs
+    attributes:
+      label: 更新する継続管理文書
+      description: 開発ルール 4.1 節の文書のうち、更新するもの（ドメイン定義書、DBML、OpenAPI など）。なければ「なし」
