@@ -30,43 +30,44 @@
 
 ### フロー
 
-手順の A〜G は、[開発ルール](docs/operations/development-rules.md) 11.2 節の合意ポイントを表す。合意は、合意する人が `承認:` のコメントで残す（開発ルール 11.3 節）。
-1人で開発する場合は、レビュアーの Approve をセルフレビューで代える（開発ルール 11.1 節）。
+各手順で誰が合意し、どこに残すかは、[開発ルール](docs/operations/development-rules.md) 11.2 節・11.3 節を参照する。
+1人で開発する場合は、レビュアーの Approve の代わりにセルフレビューを行い、`承認:` コメントで合意を残す（開発ルール 11.1 節・11.3 節）。
 
-1. GitHub Issue をテンプレートから起票する（種類は開発ルール 12.1 節）。プロダクトオーナーが優先順位を決め、Assignees に開発者を設定する（A）。
-2. 要求・機能追加とバグは、受け入れ条件（要件 ID 付き）を書き、プロダクトオーナーが Issue に `承認: 要件（<要件 ID>）` と書く（B）。SPEC を作る場合は、手順4の Draft PR で SPEC をレビューし、プロダクトオーナーが PR に書く。
+1. GitHub Issue をテンプレートから起票する（種類は開発ルール 12.1 節）。着手の合意として、プロダクトオーナーが優先順位を決め、Assignees に開発者を設定する。
+2. 要求・機能追加とバグは、受け入れ条件（要件 ID 付き）を書き、要件の合意としてプロダクトオーナーが Issue に `承認: 要件（<要件 ID>）` と書く。SPEC を作る場合は、手順4の Draft PR で SPEC をレビューし、プロダクトオーナーが PR に書く。
 3. `develop` から `feature/issue<番号>-<英語要約>` 形式の作業ブランチを作成する。
-4. SPEC や設計文書を更新する場合は、設計のコミットだけで Draft PR を作成する。レビュアーが `承認: 設計（<コミット> 時点）` と書いてから実装に入る（C）。
+4. SPEC や設計文書を更新する場合は、設計のコミットだけで Draft PR を作成する。設計の合意としてレビュアーが `承認: 設計（<コミット> 時点）` と書いてから実装に入る。
 5. 実装・テストを行い、PR テンプレートに沿って本文を書いて、`develop` 宛ての PR を作成する（Draft PR の場合は Ready for review にする）。
-6. PR 作成者は [セルフレビュー運用ルール](docs/operations/self-review-checklist.md) に従ってセルフレビューを行う。レビュアーの Approve を得てから、**Squash merge** で `develop` にマージする（D）。
-7. 要求・機能追加とバグは、マージ後に Issue に `awaiting-acceptance` ラベルを付ける。プロダクトオーナーが受け入れ条件を確認して `承認: 受け入れ` と書いたら、ラベルを外して Issue を閉じる（E）。保守・改善と文書の Issue は、PR の `Closes` によりマージ時に自動で閉じる。
-8. リリースしたいタイミングで、リリース用のテンプレートを使って `develop` → `main` の PR を作成する（都度ではなく任意のタイミングで実施）。プロダクトオーナーが `承認: リリース` と書いてからマージする（F）。
+6. PR 作成者は [セルフレビュー運用ルール](docs/operations/self-review-checklist.md) に従ってセルフレビューを行う。マージの合意をレビュアーの Approve で得てから、**Squash merge** で `develop` にマージする。
+7. 要求・機能追加とバグは、マージ後に Issue に `awaiting-acceptance` ラベルを付ける。プロダクトオーナーが受け入れ条件を確認して `承認: 受け入れ` と書いたら、ラベルを外して Issue を閉じる。保守・改善と文書の Issue は、PR の `Closes` によりマージ時に自動で閉じる。
+8. リリースしたいタイミングで、リリース用のテンプレートを使って `develop` → `main` の PR を作成する（都度ではなく任意のタイミングで実施）。リリースの合意としてプロダクトオーナーが `承認: リリース` と書いてからマージする。
 
    ```bash
    gh pr create --base main --head develop --template release.md
    ```
 
 本番の緊急修正は、`main` から `hotfix/issue<番号>-<英語要約>` を作成して `main` 宛てに PR を作成する。
-緊急時でもレビュアーの Approve を得てからマージし、プロダクトオーナーが `承認: リリース` と書く（G）。
-マージ後、同じ修正を `develop` 宛の PR で**必ず**取り込む。受け入れ（E）は通常どおり行う。
+緊急修正の合意として、マージ前にレビュアーの Approve を得る。プロダクトオーナーはリリース判断を `承認: リリース` と書き、そのコメントへのリンクを PR 本文の「緊急修正のリリース判断」欄に載せる。
+マージ後、同じ修正を `develop` 宛の PR で**必ず**取り込む。受け入れは通常どおり行う。
 
 親ブランチを使う場合（開発ルール 12.2 節）は、手順3〜6を次のように読み替える。
 
 1. `develop` から `epic/issue<親Issue番号>-<英語要約>` を作成し、GitHub に push する。
-2. 子 Issue ごとに、親ブランチから作業ブランチを作成し、親ブランチ宛ての PR を Squash merge する。SPEC と設計は、最初の子 PR で合意（C）する。子 Issue は、PR のマージ後に手で閉じる。
+2. 子 Issue ごとに、親ブランチから作業ブランチを作成し、親ブランチ宛ての PR を Squash merge する。SPEC と設計については、最初の子 PR で設計の合意を行う。子 Issue は、PR のマージ後に手で閉じる。
 3. `develop` に変更が入ったら、`develop` → 親ブランチの PR を作成し、**Merge commit** で取り込む。
 
    ```bash
    gh pr create --base epic/issue<親Issue番号>-<英語要約> --head develop
    ```
 
-4. すべての子 Issue が終わったら、親ブランチから `develop` 宛てに PR を作成し、Squash merge する（D）。受け入れ（E）は親 Issue で行う。
+4. すべての子 Issue が終わったら、親ブランチから `develop` 宛てに PR を作成し、マージの合意を得てから Squash merge する。受け入れは親 Issue で行う。
 
 ### マージ方法
 
 - PR は **Squash merge** でマージする。
 - `develop` → 親ブランチ（`epic/`）の取り込みだけは **Merge commit** を使う。Squash で取り込むと履歴がつながらず、取り込み済みの変更が差分に出続けて、コンフリクトが繰り返し起きるため。
 - リポジトリの設定では Squash merge と Merge commit を有効にし、Rebase merge は無効にしている。`main`・`develop` は、Ruleset で Squash merge だけに制限する。
+- リポジトリの設定で **Automatically delete head branches** を有効にする。親ブランチを `develop` にマージした後は、親ブランチが自動で削除される。
 
 ### ブランチ保護
 
@@ -105,7 +106,7 @@ Issue の種類（開発ルール 12.1 節）と、Issue の状態を表すラ�
 | `discussion` | 検討：方針やルールを議論して決める |
 | `decision` | 判断（`## Decision:` コメント）を含む Issue |
 | `epic` | 親ブランチ（`epic/`）を使う親 Issue |
-| `awaiting-acceptance` | 受け入れ待ち：`develop` へのマージ後に付け、受け入れ（E）で Issue を閉じるときに外す |
+| `awaiting-acceptance` | 受け入れ待ち：`develop` へのマージ後に付け、受け入れが済んで Issue を閉じるときに外す |
 
 種類のラベルは、Issue テンプレートから起票すると自動で付く。
 新しいリポジトリでは、次のコマンドでラベルをそろえる（既にあるラベルは説明と色を更新する）。
@@ -118,8 +119,13 @@ gh label create documentation --force --color 0075ca --description "文書：文
 gh label create discussion --force --color d876e3 --description "検討：方針やルールを議論して決める"
 gh label create decision --force --color 5319e7 --description "判断（Decision コメント）を含む Issue"
 gh label create epic --force --color 3e4b9e --description "親ブランチ（epic/）を使う親 Issue"
-gh label create awaiting-acceptance --force --color 0e8a16 --description "受け入れ待ち：develop へのマージ後、受け入れ（E）まで付ける"
-for label in question duplicate wontfix invalid "good first issue" "help wanted" accessibility; do
-  gh label delete "$label" --yes
-done
+gh label create awaiting-acceptance --force --color 0e8a16 --description "受け入れ待ち：develop へのマージ後、受け入れまで付ける"
+(
+  labels=$(gh api --paginate 'repos/{owner}/{repo}/labels?per_page=100' --jq '.[].name') || exit 1
+  for label in question duplicate wontfix invalid "good first issue" "help wanted" accessibility; do
+    if grep -Fxq -- "$label" <<< "$labels"; then
+      gh label delete "$label" --yes || exit 1
+    fi
+  done
+)
 ```
