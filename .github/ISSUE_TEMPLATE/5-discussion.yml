@@ -1,0 +1,20 @@
+name: 検討
+description: 方針やルールを議論して決める
+labels: ["discussion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        決めた内容は `## Decision:` で始まるコメントで残し、`decision` ラベルを付けます（開発ルール 9章）。
+  - type: textarea
+    id: background
+    attributes:
+      label: 背景
+    validations:
+      required: true
+  - type: textarea
+    id: topics
+    attributes:
+      label: 決めること
+    validations:
+      required: true

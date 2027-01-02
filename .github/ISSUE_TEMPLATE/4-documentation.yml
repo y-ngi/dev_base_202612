@@ -1,0 +1,32 @@
+name: 文書
+description: 文書（docs/、README、CONTRIBUTING など）だけの変更。コード・設定は変えない
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        機能追加に伴う SPEC・設計文書の更新は、その機能の Issue の中で行います（開発ルール 12.1 節）。
+  - type: textarea
+    id: purpose
+    attributes:
+      label: 目的
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 変更内容
+    validations:
+      required: true
+  - type: textarea
+    id: targets
+    attributes:
+      label: 対象の文書
+    validations:
+      required: true
+  - type: textarea
+    id: done
+    attributes:
+      label: 完了条件
+    validations:
+      required: true
