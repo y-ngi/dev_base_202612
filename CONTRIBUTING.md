@@ -55,7 +55,7 @@
 
 1. `develop` から `epic/issue<親Issue番号>-<英語要約>` を作成し、GitHub に push する。
 2. 子 Issue ごとに、`epic/` ブランチから `feature/` ブランチを作成し、`epic/` ブランチ宛ての PR を Squash merge する。SPEC と設計については、最初に `epic/` ブランチへマージする PR で設計の合意を行う。子 Issue は、PR のマージ後に手で閉じる。
-3. `develop` に変更が入ったら、`develop` → `epic/` ブランチの PR を作成し、**Merge commit** で取り込む。
+3. 必要に応じて（`develop` の変更を使いたいとき、競合を早めに解消したいときなど）、`develop` → `epic/` ブランチの PR を作成し、**Merge commit** で取り込む。`epic/` ブランチを使う期間が長いほど競合が起きやすいため、期間はできるだけ短くする。
 
    ```bash
    gh pr create --base epic/issue<親Issue番号>-<英語要約> --head develop
@@ -70,7 +70,7 @@
 | 1 | `develop` から `epic/issue20-member-feature` を作る | なし | なし | なし |
 | 2 | `epic/issue20-member-feature` から `feature/issue21-member-registration` を作り、PR に `Refs #21` と書く | `epic/issue20-member-feature` | Squash merge | マージ後に #21 を手で閉じる |
 | 3 | `epic/issue20-member-feature` から `feature/issue22-member-login` を作り、PR に `Refs #22` と書く | `epic/issue20-member-feature` | Squash merge | マージ後に #22 を手で閉じる |
-| 途中 | `develop` の変更を取り込む PR（`develop` → `epic/issue20-member-feature`） | `epic/issue20-member-feature` | Merge commit | なし |
+| 途中（必要に応じて） | `develop` の変更を取り込む PR（`develop` → `epic/issue20-member-feature`） | `epic/issue20-member-feature` | Merge commit | なし |
 | 4 | `epic/issue20-member-feature` から `develop` への PR に `Closes #20` と書く | `develop` | Squash merge | マージで #20 が自動で閉じる |
 
 開発の単位は、要件の合意までに決める（開発ルール 12.2 節）。作業中に `epic/` ブランチへ切り替えるとプロダクトオーナーが決めた場合は、今の Issue を親 Issue にし、分けられない理由を書いて `epic` ラベルを付ける（要件 ID は変えない）。今の `feature/` ブランチを `epic/` ブランチに改名し、元の PR は理由を書いて閉じる。作業済みの内容は子 Issue の PR を通らないため、`epic/` ブランチから `develop` への PR でレビューする。残りの作業は子 Issue に分け、`epic/` ブランチから新しく `feature/` ブランチを作る。

@@ -378,7 +378,7 @@ Issue は `.github/ISSUE_TEMPLATE/` のテンプレートから作り、テン�
 - 子 Issue は実装の単位とし、sub-issues で親 Issue につなぐ。子 Issue の種類は内容で決める。
 - `develop` から `epic/issue<親Issue番号>-<英語要約>` を作る。子 Issue の `feature/issue<子Issue番号>-<英語要約>` は `epic/` ブランチから作り、`epic/` ブランチ宛ての PR で Squash merge する。
 - SPEC と設計は、最初に `epic/` ブランチへマージする子 Issue の PR で設計の合意を済ませてから、`epic/` ブランチに入れる。
-- `develop` に変更が入ったら、`develop` → `epic/` ブランチの PR を作り、Merge commit でこまめに取り込む。`epic/` ブランチを使う期間はできるだけ短くする。
+- 必要に応じて（`develop` の変更を使いたいとき、競合を早めに解消したいときなど）、`develop` → `epic/` ブランチの PR を作り、Merge commit で取り込む。`epic/` ブランチを使う期間が長いほど競合が起きやすいため、期間はできるだけ短くする。
 - `develop` へは、`epic/` ブランチから1本の PR を作り、マージの合意を得てからマージする。このレビューは、全体の結合と親 Issue の受け入れ条件の確認に絞る。このマージで、親 Issue は開発完了となる。
 - 具体例は `CONTRIBUTING.md` の「フロー」を参照する。
 
