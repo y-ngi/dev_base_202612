@@ -2,7 +2,7 @@
 
 ## 関連 Issue
 
-<!-- 要求・機能追加、バグ、保守・改善、文書、親 Issue は Closes。子 Issue、検討、緊急修正の main 宛ての PR は Refs を使う（開発ルール 12.3 節） -->
+<!-- `develop` 宛ての PR（`feature/` ブランチ、`epic/` ブランチ、`hotfix/` の取り込み）は Closes。`epic/` ブランチ宛ての `feature/` ブランチの PR、検討の Issue、`hotfix/` ブランチの main 宛ての PR は Refs を使う（開発ルール 12.3 節） -->
 Closes #
 
 ## 変更内容
