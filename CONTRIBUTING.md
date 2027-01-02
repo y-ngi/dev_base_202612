@@ -75,8 +75,8 @@
 
 | Ruleset | 対象 | ルール |
 | :--- | :--- | :--- |
-| `main-protection` | `main`、`develop` | PR 必須、レビューコメントのスレッドの解決が必須、force push とブランチの削除を禁止、Squash merge のみ |
-| `epic-protection` | `epic/**` | PR 必須、レビューコメントのスレッドの解決が必須、force push を禁止、Squash merge と Merge commit を許可（マージ後に自動で削除するため、削除は禁止しない） |
+| `main-protection` | `main`、`develop` | PR が必要。PR 上のすべてのレビューコメントを解決済みにしないとマージできない。force push とブランチの削除は禁止。マージ方法は Squash merge のみ |
+| `epic-protection` | `epic/**` | PR が必要。PR 上のすべてのレビューコメントを解決済みにしないとマージできない。force push は禁止。マージ方法は Squash merge と Merge commit。マージ後に自動で削除できるよう、ブランチの削除は許可する |
 
 - 直接 push はできず、PR 経由でのみ変更できる。
 - マージ前に、PR 上のすべてのレビューコメントのスレッドを `Resolve conversation` で解決済みにする。Ruleset の設定名は `Require conversation resolution before merging`。
