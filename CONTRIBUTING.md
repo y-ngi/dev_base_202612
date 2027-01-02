@@ -73,29 +73,15 @@
 | 途中 | `develop` の変更を取り込む PR（`develop` → `epic/issue20-member-feature`） | `epic/issue20-member-feature` | Merge commit | なし |
 | 4 | `epic/issue20-member-feature` から `develop` への PR に `Closes #20` と書く | `develop` | Squash merge | マージで #20 が自動で閉じる |
 
-開発の単位は、要件の合意までに決める（開発ルール 12.2 節）。作業中に `epic/` ブランチへ切り替えるとプロダクトオーナーが決めた場合は、今の Issue を親 Issue にし、分けられない理由を書いて `epic` ラベルを付ける（要件 ID は変えない）。切り替え方は、次の2通りから開発者が選ぶ。どちらも、残りの作業は子 Issue に分け、`epic/` ブランチから `feature/` ブランチを作る。
+開発の単位は、要件の合意までに決める（開発ルール 12.2 節）。作業中に `epic/` ブランチへ切り替えるとプロダクトオーナーが決めた場合は、今の Issue を親 Issue にし、分けられない理由を書いて `epic` ラベルを付ける（要件 ID は変えない）。今の `feature/` ブランチを `epic/` ブランチに改名し、元の PR は理由を書いて閉じる。作業済みの内容は子 Issue の PR を通らないため、`epic/` ブランチから `develop` への PR でレビューする。残りの作業は子 Issue に分け、`epic/` ブランチから新しく `feature/` ブランチを作る。
 
 例：`feature/issue20-member-feature`（Issue #20）で作業中に切り替える場合
 
-- 手順1：今のブランチを `epic/` ブランチにする。作業済みの内容は子 Issue の PR を通らないため、`epic/` ブランチから `develop` への PR でレビューする。
-
-  ```bash
-  git push origin feature/issue20-member-feature:refs/heads/epic/issue20-member-feature
-  gh pr close <元の PR 番号> --comment "epic/ ブランチに切り替えたため閉じる（epic/issue20-member-feature に移した）"
-  ```
-
-- 手順2：`develop` から `epic/` ブランチを新しく作り、作業済みの内容を新しい子 Issue（例：#23）の `feature/` ブランチとして付け直す。GitHub では PR の作業ブランチを変えられないため、元の PR は閉じて作り直す。
-
-  ```bash
-  git fetch origin
-  git push origin origin/develop:refs/heads/epic/issue20-member-feature
-  git fetch origin
-  git switch -c feature/issue23-member-registration feature/issue20-member-feature
-  git rebase origin/epic/issue20-member-feature   # develop が進んでいる場合など、必要なときだけ
-  git push -u origin feature/issue23-member-registration
-  gh pr create --base epic/issue20-member-feature --head feature/issue23-member-registration
-  gh pr close <元の PR 番号> --comment "epic/ ブランチに切り替えたため閉じる（#23 の PR に移した）"
-  ```
+```bash
+git push origin feature/issue20-member-feature:refs/heads/epic/issue20-member-feature
+gh pr close <元の PR 番号> --comment "epic/ ブランチに切り替えたため閉じる（epic/issue20-member-feature に移した）"
+git push origin --delete feature/issue20-member-feature
+```
 
 ### マージ方法
 
