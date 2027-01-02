@@ -48,7 +48,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
    gh api 'repos/{owner}/{repo}/issues/<番号>/sub_issues' --jq '.[] | {number, title, state}'
    ```
 
-   本文で、受け入れ条件（Given-When-Then）、要件 ID（`issue<番号>-R<連番>`）、SPEC の要否、設計の要点、開発の単位が書かれているかを見る。
+   本文で、受け入れ条件（「〜の場合、〜となる」）、要件 ID（`issue<番号>-R<連番>`）、SPEC の要否、設計の要点、開発の単位が書かれているかを見る。
 5. 関連する PR（CI、Draft か、合意、未解決のレビューコメント）：
 
    ```bash

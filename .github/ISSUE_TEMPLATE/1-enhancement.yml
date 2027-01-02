@@ -35,9 +35,9 @@ body:
     id: acceptance
     attributes:
       label: 受け入れ条件
-      description: Given-When-Then 形式で書き、要件 ID（`issue<この Issue の番号>-R<連番>`）を付ける
+      description: 「〜の場合、〜となる」の形で書き、要件 ID（`issue<この Issue の番号>-R<連番>`）を付ける
       placeholder: |
-        - issue123-R01：Given ...、When ...、Then ...
+        - issue123-R01：...の場合、...となる
   - type: textarea
     id: replaces
     attributes:
