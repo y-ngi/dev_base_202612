@@ -75,11 +75,11 @@
 
 | Ruleset | 対象 | ルール |
 | :--- | :--- | :--- |
-| `main-protection` | `main`、`develop` | PR 必須、会話の解決必須、force push とブランチの削除を禁止、Squash merge のみ |
-| `epic-protection` | `epic/**` | PR 必須、会話の解決必須、force push を禁止、Squash merge と Merge commit を許可（マージ後に自動で削除するため、削除は禁止しない） |
+| `main-protection` | `main`、`develop` | PR 必須、レビューコメントのスレッドの解決が必須、force push とブランチの削除を禁止、Squash merge のみ |
+| `epic-protection` | `epic/**` | PR 必須、レビューコメントのスレッドの解決が必須、force push を禁止、Squash merge と Merge commit を許可（マージ後に自動で削除するため、削除は禁止しない） |
 
 - 直接 push はできず、PR 経由でのみ変更できる。
-- マージ前に、PR 上のすべての会話（レビューコメント）を解決する。
+- マージ前に、PR 上のすべてのレビューコメントのスレッドを `Resolve conversation` で解決済みにする。Ruleset の設定名は `Require conversation resolution before merging`。
 - 1人で開発するプロジェクト（このリポジトリを含む）では、必須承認数を0件とする。GitHub の仕様上、PR 作成者は自分の PR を承認できないため。承認が必須でなくても、マージ前にセルフレビューを行う運用は変えない。
 
 #### 複数人のプロジェクトへの切り替え

@@ -14,6 +14,8 @@
 
 詳細は[開発ルール](docs/operations/development-rules.md)、ブランチ運用・リリース手順は[コントリビューションガイド](CONTRIBUTING.md)、文書の形式・置き場は[ドキュメント格納ルール](docs/README.md)を参照してください。
 
+AI が Issue や PR を作るときも同じテンプレートを使います。手順は [AGENTS.md](AGENTS.md) を参照してください。
+
 ## AI エージェント用の実行環境
 
 AI エージェントがコマンドを実行する環境には、アプリケーションの開発環境（Dev Container）とは別に Node.js と Python を用意します。以下は Ubuntu / WSL の Bash での手順です。Dev Container 内で必要なツールは、コンテナ側で別途設定してください。

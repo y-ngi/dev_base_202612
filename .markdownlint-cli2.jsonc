@@ -11,5 +11,6 @@
     "MD040": false
   },
   "globs": ["**/*.md"],
-  "ignores": ["node_modules", ".venv", "temp/**"]
+  // CLAUDE.md は AGENTS.md を読み込む1行だけにするため対象外にする
+  "ignores": ["node_modules", ".venv", "temp/**", "CLAUDE.md"]
 }
