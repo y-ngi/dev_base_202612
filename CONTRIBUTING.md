@@ -35,7 +35,7 @@
 1人で開発する場合は、レビュアーの Approve の代わりにセルフレビューを行い、`承認:` コメントで合意を残す（開発ルール 11.1 節・11.3 節）。
 
 1. GitHub Issue をテンプレートから起票する（種類は開発ルール 12.1 節）。着手の合意として、プロダクトオーナーが優先順位を決め、Assignees に開発者を設定する。
-2. 要求・機能追加とバグは、受け入れ条件（要件 ID 付き）を書き、要件の合意としてプロダクトオーナーが Issue に `承認: 要件（<要件 ID>）` と書く。SPEC を作る場合は、手順4の Draft PR で SPEC をレビューし、プロダクトオーナーが PR に書く。
+2. 要求・機能追加とバグは、受け入れ条件（要件 ID 付き）を書き、開発の単位（1つの PR で終えるか、独立した Issue に分けるか、`epic/` ブランチを使うか。開発ルール 12.2 節）を決める。要件の合意としてプロダクトオーナーが Issue に `承認: 要件（<要件 ID>）` と書く。SPEC を作る場合は、手順4の Draft PR で SPEC をレビューし、プロダクトオーナーが PR に書く。
 3. `develop` から `feature/issue<番号>-<英語要約>` 形式のブランチを作成する。
 4. SPEC や設計文書を更新する場合は、設計のコミットだけで Draft PR を作成する。設計の合意としてレビュアーが `承認: 設計（<コミット> 時点）` と書いてから実装に入る。
 5. 実装・テストを行い、PR テンプレートに沿って本文を書いて、`develop` 宛ての PR を作成する（Draft PR の場合は Ready for review にする）。
@@ -72,6 +72,30 @@
 | 3 | `epic/issue20-member-feature` から `feature/issue22-member-login` を作り、PR に `Refs #22` と書く | `epic/issue20-member-feature` | Squash merge | マージ後に #22 を手で閉じる |
 | 途中 | `develop` の変更を取り込む PR（`develop` → `epic/issue20-member-feature`） | `epic/issue20-member-feature` | Merge commit | なし |
 | 4 | `epic/issue20-member-feature` から `develop` への PR に `Closes #20` と書く | `develop` | Squash merge | マージで #20 が自動で閉じる |
+
+開発の単位は、要件の合意までに決める（開発ルール 12.2 節）。作業中に `epic/` ブランチへ切り替えるとプロダクトオーナーが決めた場合は、今の Issue を親 Issue にし、分けられない理由を書いて `epic` ラベルを付ける（要件 ID は変えない）。切り替え方は、次の2通りから開発者が選ぶ。どちらも、残りの作業は子 Issue に分け、`epic/` ブランチから `feature/` ブランチを作る。
+
+例：`feature/issue20-member-feature`（Issue #20）で作業中に切り替える場合
+
+- 手順1：今のブランチを `epic/` ブランチにする。作業済みの内容は子 Issue の PR を通らないため、`epic/` ブランチから `develop` への PR でレビューする。
+
+  ```bash
+  git push origin feature/issue20-member-feature:refs/heads/epic/issue20-member-feature
+  gh pr close <元の PR 番号> --comment "epic/ ブランチに切り替えたため閉じる（epic/issue20-member-feature に移した）"
+  ```
+
+- 手順2：`develop` から `epic/` ブランチを新しく作り、作業済みの内容を新しい子 Issue（例：#23）の `feature/` ブランチとして付け直す。GitHub では PR の作業ブランチを変えられないため、元の PR は閉じて作り直す。
+
+  ```bash
+  git fetch origin
+  git push origin origin/develop:refs/heads/epic/issue20-member-feature
+  git fetch origin
+  git switch -c feature/issue23-member-registration feature/issue20-member-feature
+  git rebase origin/epic/issue20-member-feature   # develop が進んでいる場合など、必要なときだけ
+  git push -u origin feature/issue23-member-registration
+  gh pr create --base epic/issue20-member-feature --head feature/issue23-member-registration
+  gh pr close <元の PR 番号> --comment "epic/ ブランチに切り替えたため閉じる（#23 の PR に移した）"
+  ```
 
 ### マージ方法
 

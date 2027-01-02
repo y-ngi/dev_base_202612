@@ -30,7 +30,7 @@ body:
     id: scope
     attributes:
       label: 変更範囲
-      description: 対象と対象外
+      description: 対象と対象外。開発の単位（1つの PR で終えるか、独立した Issue に分けるか、`epic/` ブランチを使うか）も書く（開発ルール 12.2 節）
   - type: textarea
     id: acceptance
     attributes:
