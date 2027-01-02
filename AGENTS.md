@@ -5,7 +5,7 @@
 
 ## 開発の作業を頼まれたとき
 
-要求・機能追加、バグ修正、設計、実装、リリース、緊急修正などの開発の作業を頼まれたら、まずスキル `dev-flow`（[.github/skills/dev-flow/SKILL.md](.github/skills/dev-flow/SKILL.md)）を使い、今の工程を判断してから進める。工程の流れは [作業の進め方ガイド](docs/operations/work-process.md) に従う。
+初期化（このリポジトリを使い始めるとき）、要求・機能追加、バグ修正、設計、実装、リリース、緊急修正などの開発の作業を頼まれたら、まずスキル `dev-flow`（[.github/skills/dev-flow/SKILL.md](.github/skills/dev-flow/SKILL.md)）を使い、今の工程を判断してから進める。工程の流れは [作業の進め方ガイド](docs/operations/work-process.md) に従う。
 
 ## Issue を作るとき
 

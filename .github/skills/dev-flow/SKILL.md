@@ -1,6 +1,6 @@
 ---
 name: dev-flow
-description: 開発作業の入口。「#20 を進めて」「ログイン機能を作りたい」「このバグを直して」「リリースしたい」「続きをやって」など、このリポジトリで開発作業（要求・機能追加、バグ修正、要件定義、設計、実装、PR、リリース、緊急修正、保守・文書の変更）を頼まれたら、最初に必ず使う。リポジトリ、Issue、PR の状態から今の工程を判断し、今の工程と次の作業を伝えてから、工程ごとのスキル（dev-requirements、dev-design、dev-breakdown、dev-implement、dev-release、dev-hotfix）に引き継ぐ。
+description: 開発作業の入口。「#20 を進めて」「ログイン機能を作りたい」「このバグを直して」「リリースしたい」「続きをやって」「このリポジトリを使い始めたい」など、このリポジトリで開発作業（初期化、要求・機能追加、バグ修正、要件定義、設計、実装、PR、リリース、緊急修正、保守・文書の変更）を頼まれたら、最初に必ず使う。初期化が済んでいるか、リポジトリ、Issue、PR の状態から今の工程を判断し、今の工程と次の作業を伝えてから、工程ごとのスキル（dev-init、dev-requirements、dev-design、dev-breakdown、dev-implement、dev-release、dev-hotfix）に引き継ぐ。
 ---
 
 # 開発作業の入口
@@ -18,13 +18,21 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
 - Issue と PR は [AGENTS.md](../../../AGENTS.md) の手順でテンプレートから作る。
 - 不明点や、仕様・実装・文書の食い違いは推測で埋めず、ユーザーに確認する（開発ルール 5章・8章）。
 - ほかの dev- スキルが、このスキルを通さずに直接使われた場合も、先に「1. 状況を確かめる」を行う。
+- **初期化が済んでいなければ、どんな依頼でも先に初期化（`dev-init`）を勧める。** これは「警告して進める」より前に行う。ユーザーが初期化を後回しにすると言った場合は、システム全体の前提が分からないまま進めるリスクを警告してから、頼まれた作業を進める。
 
 ## 1. 状況を確かめる
 
 次を調べる。`<番号>` は依頼に出てくる Issue の番号、`<PR番号>` は関連する PR の番号とする。
 
-1. 引き継ぎメモ：`temp/handover-*.md` があれば読み、書かれた作業上の注意に従う。
-2. 作業ツリー（コミットしていない変更があれば、ユーザーに伝える）：
+1. 初期化の記録：`docs/operations/project-setup.md` があり、その「リポジトリ」が今のリポジトリと一致すれば、初期化は済んでいる。ファイルがない、または一致しない（開発ベースを複製したばかりのリポジトリなど）場合は、初期化が済んでいない。
+
+   ```bash
+   gh repo view --json nameWithOwner --jq .nameWithOwner
+   grep '^| リポジトリ' docs/operations/project-setup.md
+   ```
+
+2. 引き継ぎメモ：`temp/handover-*.md` があれば読み、書かれた作業上の注意に従う。
+3. 作業ツリー（コミットしていない変更があれば、ユーザーに伝える）：
 
    ```bash
    git status -sb
@@ -32,7 +40,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
    git log --oneline -5
    ```
 
-3. Issue の状態（種類、状態、担当者、本文、合意、子 Issue）：
+4. Issue の状態（種類、状態、担当者、本文、合意、子 Issue）：
 
    ```bash
    gh issue view <番号> --json number,title,state,labels,assignees,body,url
@@ -41,7 +49,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
    ```
 
    本文で、受け入れ条件（Given-When-Then）、要件 ID（`issue<番号>-R<連番>`）、SPEC の要否、設計の要点、開発の単位が書かれているかを見る。
-4. 関連する PR（CI、Draft か、合意、未解決のレビューコメント）：
+5. 関連する PR（CI、Draft か、合意、未解決のレビューコメント）：
 
    ```bash
    gh pr list --state all --search "<番号> in:body" --json number,title,state,isDraft,headRefName,baseRefName,url
@@ -52,7 +60,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
    ```
 
    最後のコマンドは、未解決のレビューコメントのスレッドの数を返す。
-5. 番号がない依頼（「ログイン機能を作りたい」など）は、似た Issue がないかを探す：
+6. 番号がない依頼（「ログイン機能を作りたい」など）は、似た Issue がないかを探す：
 
    ```bash
    gh issue list --state all --search "<キーワード>" --json number,title,state,labels
@@ -64,6 +72,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
 
 | 状況 | 今の工程 | 引き継ぐスキル |
 | :--- | :--- | :--- |
+| 初期化が済んでいない（1章の1） | 初期化 | `dev-init`（ユーザーが後回しにすると言った場合は、警告してから次の行以降で判断する） |
 | 本番の障害をすぐに直したい（緊急修正） | 緊急修正 | `dev-hotfix` |
 | リリースしたい、ユーザーテストをしたい | 外部結合試験・システムテスト、ユーザーテスト、リリース | `dev-release` |
 | 対応する Issue がない | 要求の受付 | `dev-requirements` |
@@ -82,6 +91,7 @@ description: 開発作業の入口。「#20 を進めて」「ログイン機能
 ## 3. 検討の Issue を扱う
 
 検討の Issue では、決めたことを `## Decision:` の形式（開発ルール 9章）で Issue に残し、`decision` ラベルを付ける。決めたことを文書に反映する場合は、`feature/` ブランチで PR を作る（`dev-implement`。関連 Issue は `Refs`）。
+システム全体の要件定義やアーキテクチャ設計の検討（`dev-init` で案内したもの）では、聞き取りに `dev-requirements` の「要求を聞き取る」を、設計文書の Draft PR に `dev-design` を使う。
 
 ## 4. 伝えてから引き継ぐ
 
