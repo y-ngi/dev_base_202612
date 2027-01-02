@@ -1,12 +1,14 @@
 # システムアーキテクチャ仕様
 
 ## 概要
-楽曲・著作権検索システムの環境区分（dev / stg / prod）、技術スタック、ローカル開発環境、運用上の決定事項を定義する共通アーキテクチャ構成書です。
+この開発ベースが想定する標準構成として、環境区分（dev / stg / prod）、技術スタック、ローカル開発環境、ステージング・本番環境の構成を定めます。各プロジェクトは、このリポジトリを使い始めるときに標準構成を引き継ぎ、必要な部分を変更します。
 `dev` / `stg` / `prod` 各環境の詳細構成図は [system-architecture.drawio](./system-architecture.drawio)（同名ファイル内にシート `dev` / `stg` / `prod` として格納）を参照してください。
+すべての API に共通するルールは [API の共通方針](./api-policy.md)、運用上の決定事項は [運用設計](../operations/operations-design.md) を参照してください。
 
 ## 関連Issue
 
 - #1（議論の詳細・検討経緯はこちらを参照）
+- #16（標準構成としての整理と、文書の振り分け）
 
 ## 仕様
 
@@ -15,9 +17,8 @@
 
 - 環境区分は `dev` / `stg` / `prod` の3区分とする。
 - `dev` は Windows + WSL2 + VSCode の Dev Container（Docker Compose）で構築する。
-- `stg` / `prod` は Cloudflare Workers をWebフロントとし、APIは当面自宅サーバー（Cloudflare Tunnel）運用、将来的に Cloud Run（`asia-northeast1`）へコード変更なしで移行可能な構成とする。
-- API認証は環境別署名鍵による JWT API キーを利用し、`jti` 失効管理を行う。
-- オリジン検証は `X-Origin-Verify` を用いる。
+- `stg` / `prod` は Cloudflare Workers をWebフロントとし、APIは当面自宅サーバー（Cloudflare Tunnel）運用、将来的に Cloud Run（`asia-northeast1`）へコード変更なしで移行可能な構成とする。移行の基準は [運用設計](../operations/operations-design.md) に定める。
+- API認証は環境別署名鍵による JWT API キーを利用し、`jti` 失効管理を行う。オリジン検証は `X-Origin-Verify` を用いる。詳しくは [API の共通方針](./api-policy.md) に定める。
 - ステージングは Cloudflare エッジ mTLS（クライアント証明書）に加え、Basic認証も二重でかけてアクセス制限する。
 
 ### 技術スタック
@@ -30,20 +31,19 @@
 - Node.js **26**（LTS、2026年11月時点で残存サポート期間が最長）
 - OGP動的生成：React Router のリソースルートで `satori` を実装
 - `X-Origin-Verify` 付与：loader/action 内の `fetch()` 呼び出し時にヘッダーを付与
-- メディアプレイヤー：ルートレイアウトに常駐させ、ページ遷移をまたいで継続再生（具体的なプレイヤーライブラリは実装フェーズで選定）
 - 採用理由：OGP・SEO対応を優先しつつ Cloudflare Workers 上での実行を前提とするため。接着パッケージ（Hono連携）への依存を避け、公式サポート範囲内で完結させる。
 
 **バックエンド（APIサーバー）**
 
 - Spring Boot 4 / Spring Security（OAuth2 Resource Server構成）
 - Java **25**（LTS、次回LTSの Java 29 は2027年9月予定のため、現時点で残存サポート期間が最長）
-- 認証・認可：自社発行 JWT 形式 API キー検証 ＋ オリジン検証フィルター（`OncePerRequestFilter`）
+- 認証・認可：自社発行 JWT 形式 API キー検証 ＋ オリジン検証フィルター（`OncePerRequestFilter`）。方針は [API の共通方針](./api-policy.md) に定める。
 
 **データベース**
 
 - PostgreSQL **18**（サポート終了2030年11月。19は2026年11月リリース直後で安定性が未検証のため、採用は見送り）
 - マイグレーション：Flyway（SQL手書き）
-- バックアップ：週次フル＋日次差分を指定NASフォルダへ格納
+- バックアップ：週次フル＋日次差分を指定NASフォルダへ格納（運用は [運用設計](../operations/operations-design.md) に定める）
 
 **メール送信**
 
@@ -105,24 +105,3 @@
 - 自宅サーバー上のコンテナは [Coolify](https://coolify.io/) でホスティング・デプロイ管理する（`backend` / `db` / `cloudflared` / Mailpitコンテナ〈`stg`のみ〉）。
 - `cloudflared`（Cloudflare Tunnel接続用コンテナ）を自宅サーバー側に常駐させ、Cloudflare Workers からのリクエストをアウトバウンド接続経由で `backend` へ中継する。
 - コンテナ間通信は役割ごとに専用の Docker ネットワークを構築して分離する（例：`tunnel-net`＝`cloudflared`↔`backend`、`db-net`＝`backend`↔`db`、`mail-net`＝`backend`↔Mailpit〈`stg`のみ〉）。`backend` はこれら複数のネットワークに参加するマルチホーム構成とする。
-
-### 運用上の決定事項
-
-1. **移行基準**（自宅サーバー → Cloud Run）：トラフィック量・コストは重視せず、「有料・商用サービスとしてローンチするか」が主トリガー。最終判断は裁量による。
-2. **認証鍵運用**：デプロイ先のシークレット管理機能（Cloudflare Secrets等）を利用（`.env` は使わない）。ローテーションはスケジュールスクリプトで自動化。緊急失効の発動条件・実行方法は別途要設計。
-3. **`X-Origin-Verify`**：`dev` / `stg` / `prod` で値を分離。配布・更新は各プラットフォームのSecrets機能経由の手動管理。ローテーションは年1回＋漏えい時即時更新。
-4. **ステージングmTLS＋Basic認証**：Cloudflareのクライアント証明書発行機能を利用（自己署名CAは避ける）。加えて Cloudflare Workers 側のミドルウェアで Basic認証を実装し、mTLSとの二重でアクセス制限する。少人数利用を想定し、初期構築コストをかけてでも以降は自動更新される仕組みを優先。
-5. **DB運用**：データは消失すると致命的な重要度。週次フルバックアップ＋日次差分バックアップを指定NASフォルダへ格納。マイグレーションはFlyway（SQL手書き）。
-6. **ローカル開発標準**：`.env.example` をリポジトリに入れ、実値は共有パスワードマネージャー経由で配布。開発機スペックは特に規定しない。
-7. **観測性**：アラート通知先はSlack。最優先で検知するのはサーバーダウン・不正アクセス兆候・アプリケーションエラー。ログ保持は基本3ヶ月、商用サービス化後は月次で前月分をNASへバックアップ。
-8. **API契約**：外部開発者向け公開は招待制（申請対応）。レート制限は大まかでよい。バージョニングはURLパス方式（例: `/v1/...`）。
-9. **メール送信サーバー**：`dev` / `stg` は Mailpit（実配送なし、確認用）、`prod` は SendGrid（実配送）。アプリケーションコードは環境間で共通化し、SMTP接続先のみプロファイルで切り替える。
-
-### 構築順序
-
-1. Dev Container 環境構築（frontend / backend / db / mailpit）
-2. PostgreSQL スキーマ（Flyway DDL）作成
-3. Spring Boot バックエンド実装（メール送信機能を含む）
-4. React Router（Cloudflare Vite プラグイン）フロントエンド実装
-5. ステージング環境デプロイ、mTLS＋Basic認証適用、Mailpitコンテナ構築
-6. 本番環境デプロイ、SendGrid連携

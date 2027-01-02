@@ -149,5 +149,5 @@
    - Mailpit確認：ホストのブラウザで `http://localhost:8025` を開き、Mailpit のWeb UIが表示されることを確認する。
 
 7. **後続手順との関係**
-   - 本手順はアーキテクチャ仕様の「構築順序」における Step 1（Dev Container 環境構築）に対応する。
-   - 続く Step 2（PostgreSQL スキーマ作成）以降は、`backend` コンテナ上でのSpring Bootプロジェクト作成・Flywayマイグレーション追加に伴い、別途手順を整備する。
+   - 本手順は、標準構成（`docs/architecture/system-architecture.md`）のうち、ローカル開発環境（Dev Container）の構築にあたる。
+   - PostgreSQL スキーマ作成以降（`backend` コンテナ上でのSpring Bootプロジェクト作成・Flywayマイグレーション追加など）は、各プロジェクトで別途手順を整備する。構築の進み具合は #1 で管理する。
