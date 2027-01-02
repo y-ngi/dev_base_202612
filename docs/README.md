@@ -10,7 +10,7 @@
 
 ```
 docs/
-├── architecture/   # システム全体（システム概要、非機能要件、業務フロー、機能一覧、アーキテクチャ、共通設計）
+├── architecture/   # システム全体（システム概要、非機能要件、ビジネスモデル図、業務フロー、機能一覧、アーキテクチャ、共通設計）
 ├── domain/         # 用語集、ドメイン定義（業務領域ごとの用語・境界・業務ルール・不変条件）
 ├── database/       # データモデル（概念）、DB設計方針、スキーマ設計（DBML）
 ├── api/            # API仕様（OpenAPI / JSON Schema）
@@ -18,7 +18,7 @@ docs/
 └── specs/          # 変更仕様書（変更ごとにサブディレクトリを作成）
 ```
 
-- `architecture/`: システム概要書（`overview.md`）、非機能要件定義書（`non-functional.md`）、業務フロー（`business-flow.md`）、機能一覧（`function-list.md`）、アーキテクチャ設計書、共通設計書を置きます。
+- `architecture/`: システム概要書（`overview.md`）、非機能要件定義書（`non-functional.md`）、ビジネスモデル図（`business-model.md`）、業務フロー（`business-flow.md`）、機能一覧（`function-list.md`）、アーキテクチャ設計書、共通設計書を置きます。
 - `domain/`: 用語集（`glossary.md`）と、業務領域ごとのファイルに分けたドメイン定義書を置きます（例: `domain/order.md`）。
 - `database/`: データモデル（`conceptual-model.md`。エンティティとその関係）、DB設計方針とスキーマ設計を置きます。先にDBMLを更新し、テーブル構成や関連をレビューしてからマイグレーションを作成します。
 - `api/`: API仕様を置きます。実装前にOpenAPIなどで入出力やエラー応答を定義します。
