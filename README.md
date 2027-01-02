@@ -14,6 +14,8 @@
 
 詳細は[開発ルール](docs/operations/development-rules.md)、ブランチ運用・リリース手順は[コントリビューションガイド](CONTRIBUTING.md)、文書の形式・置き場は[ドキュメント格納ルール](docs/README.md)を参照してください。
 
+この開発ベースが想定する環境構成・技術スタック・運用（標準構成）は、[システムアーキテクチャ仕様](docs/architecture/system-architecture.md)から参照できます。各プロジェクトは、このリポジトリを使い始めるときに標準構成を引き継ぎ、必要な部分を変更します。
+
 AI が Issue や PR を作るときも同じテンプレートを使います。手順は [AGENTS.md](AGENTS.md) を参照してください。
 
 ## AI エージェント用の実行環境
