@@ -12,18 +12,19 @@
   - リリース済み（本番相当）のコードを表す。
 - `develop`
   - 開発の集約ブランチ。日々の開発作業はここに集約する。
-- 作業ブランチ（feature branch）
-  - `develop` から分岐する。親ブランチを使う場合は、親ブランチから分岐する。
+- `feature/` ブランチ（作業用）
+  - `develop` から分岐する。`epic/` ブランチを使う場合は、その `epic/` ブランチから分岐する。
   - ブランチ名は `feature/issue<Issue番号>-<英語要約（kebab-case）>` の形式とする。
     - 例: `feature/issue1-add-dev-container-setup`
-- 親ブランチ（epic branch）
+- `epic/` ブランチ（大きな要求用）
   - 独立した Issue に分けられない大きな要求だけに使う（[開発ルール](docs/operations/development-rules.md) 12.2 節）。`develop` から分岐する。
   - ブランチ名は `epic/issue<親Issue番号>-<英語要約（kebab-case）>` の形式とする。
-  - 子 Issue の作業ブランチの PR を受け、最後に1本の PR で `develop` にマージする。マージ後に自動で削除される。
-- 緊急修正ブランチ（hotfix branch）
+  - `epic/` ブランチを使う大きな Issue を親 Issue、`epic/` ブランチから作る `feature/` ブランチで扱う Issue を子 Issue と呼ぶ。
+  - 子 Issue の `feature/` ブランチの PR を受け、最後に1本の PR で `develop` にマージする。マージ後に自動で削除される。
+- `hotfix/` ブランチ（緊急修正用）
   - 本番の緊急修正に使う。`main` から分岐する。
   - ブランチ名は `hotfix/issue<Issue番号>-<英語要約（kebab-case）>` の形式とする。
-- モック用ブランチ（mock branch）
+- `mock/` ブランチ（モック用）
   - 操作感を確かめてもらうモックの作成に使う。`develop` から分岐し、**マージしない**。
   - ブランチ名は `mock/issue<Issue番号>-<英語要約（kebab-case）>` の形式とする。
   - 対象Issueが完了したら削除する。扱いの詳細は [開発ルール](docs/operations/development-rules.md) を参照する。
@@ -35,7 +36,7 @@
 
 1. GitHub Issue をテンプレートから起票する（種類は開発ルール 12.1 節）。着手の合意として、プロダクトオーナーが優先順位を決め、Assignees に開発者を設定する。
 2. 要求・機能追加とバグは、受け入れ条件（要件 ID 付き）を書き、要件の合意としてプロダクトオーナーが Issue に `承認: 要件（<要件 ID>）` と書く。SPEC を作る場合は、手順4の Draft PR で SPEC をレビューし、プロダクトオーナーが PR に書く。
-3. `develop` から `feature/issue<番号>-<英語要約>` 形式の作業ブランチを作成する。
+3. `develop` から `feature/issue<番号>-<英語要約>` 形式のブランチを作成する。
 4. SPEC や設計文書を更新する場合は、設計のコミットだけで Draft PR を作成する。設計の合意としてレビュアーが `承認: 設計（<コミット> 時点）` と書いてから実装に入る。
 5. 実装・テストを行い、PR テンプレートに沿って本文を書いて、`develop` 宛ての PR を作成する（Draft PR の場合は Ready for review にする）。
 6. PR 作成者は [セルフレビュー運用ルール](docs/operations/self-review-checklist.md) に従ってセルフレビューを行う。マージの合意をレビュアーの Approve で得てから、**Squash merge** で `develop` にマージする。
@@ -50,24 +51,34 @@
 緊急修正の合意として、マージ前にレビュアーの Approve を得る。プロダクトオーナーはリリース判断を `承認: リリース` と書き、そのコメントへのリンクを PR 本文の「緊急修正のリリース判断」欄に載せる。
 マージ後、同じ修正を `develop` 宛の PR で**必ず**取り込む。`main` 宛ての PR には `Refs #番号`、取り込み PR には `Closes #番号` と書き、取り込み PR のマージで Issue を閉じる。
 
-親ブランチを使う場合（開発ルール 12.2 節）は、手順3〜6を次のように読み替える。
+`epic/` ブランチを使う場合（開発ルール 12.2 節）は、手順3〜7を次のように読み替える。
 
 1. `develop` から `epic/issue<親Issue番号>-<英語要約>` を作成し、GitHub に push する。
-2. 子 Issue ごとに、親ブランチから作業ブランチを作成し、親ブランチ宛ての PR を Squash merge する。SPEC と設計については、最初の子 PR で設計の合意を行う。子 Issue は、PR のマージ後に手で閉じる。
-3. `develop` に変更が入ったら、`develop` → 親ブランチの PR を作成し、**Merge commit** で取り込む。
+2. 子 Issue ごとに、`epic/` ブランチから `feature/` ブランチを作成し、`epic/` ブランチ宛ての PR を Squash merge する。SPEC と設計については、最初に `epic/` ブランチへマージする PR で設計の合意を行う。子 Issue は、PR のマージ後に手で閉じる。
+3. `develop` に変更が入ったら、`develop` → `epic/` ブランチの PR を作成し、**Merge commit** で取り込む。
 
    ```bash
    gh pr create --base epic/issue<親Issue番号>-<英語要約> --head develop
    ```
 
-4. すべての子 Issue が終わったら、親ブランチから `develop` 宛てに PR を作成し、マージの合意を得てから Squash merge する。親 Issue は、この PR の `Closes` で閉じる。
+4. すべての子 Issue が終わったら、`epic/` ブランチから `develop` 宛てに PR を作成し、マージの合意を得てから Squash merge する。親 Issue は、この PR の `Closes` で閉じる。
+
+例：会員機能（親 Issue #20）を、会員登録（子 Issue #21）とログイン（子 Issue #22）に分ける場合
+
+| 順番 | 作るブランチ・PR | マージ先 | マージ方法 | Issue の扱い |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | `develop` から `epic/issue20-member-feature` を作る | なし | なし | なし |
+| 2 | `epic/issue20-member-feature` から `feature/issue21-member-registration` を作り、PR に `Refs #21` と書く | `epic/issue20-member-feature` | Squash merge | マージ後に #21 を手で閉じる |
+| 3 | `epic/issue20-member-feature` から `feature/issue22-member-login` を作り、PR に `Refs #22` と書く | `epic/issue20-member-feature` | Squash merge | マージ後に #22 を手で閉じる |
+| 途中 | `develop` の変更を取り込む PR（`develop` → `epic/issue20-member-feature`） | `epic/issue20-member-feature` | Merge commit | なし |
+| 4 | `epic/issue20-member-feature` から `develop` への PR に `Closes #20` と書く | `develop` | Squash merge | マージで #20 が自動で閉じる |
 
 ### マージ方法
 
 - PR は **Squash merge** でマージする。
-- `develop` → 親ブランチ（`epic/`）の取り込みだけは **Merge commit** を使う。Squash で取り込むと履歴がつながらず、取り込み済みの変更が差分に出続けて、コンフリクトが繰り返し起きるため。
+- `develop` → `epic/` ブランチの取り込みだけは **Merge commit** を使う。Squash で取り込むと履歴がつながらず、取り込み済みの変更が差分に出続けて、コンフリクトが繰り返し起きるため。
 - リポジトリの設定では Squash merge と Merge commit を有効にし、Rebase merge は無効にしている。`main`・`develop` は、Ruleset で Squash merge だけに制限する。
-- リポジトリの設定で **Automatically delete head branches** を有効にする。親ブランチを `develop` にマージした後は、親ブランチが自動で削除される。
+- リポジトリの設定で **Automatically delete head branches** を有効にする。`epic/` ブランチを `develop` にマージした後は、その `epic/` ブランチが自動で削除される。
 
 ### ブランチ保護
 
@@ -105,7 +116,7 @@ Issue の種類（開発ルール 12.1 節）を表すラベルと、判断の�
 | `documentation` | 文書：文書だけの変更 |
 | `discussion` | 検討：方針やルールを議論して決める |
 | `decision` | 判断（`## Decision:` コメント）を含む Issue |
-| `epic` | 親ブランチ（`epic/`）を使う親 Issue |
+| `epic` | `epic/` ブランチを使う親 Issue |
 
 種類のラベルは、Issue テンプレートから起票すると自動で付く。
 新しいリポジトリでは、次のコマンドでラベルをそろえる（既にあるラベルは説明と色を更新する）。
@@ -117,7 +128,7 @@ gh label create maintenance --force --color fbca04 --description "保守・改�
 gh label create documentation --force --color 0075ca --description "文書：文書だけの変更"
 gh label create discussion --force --color d876e3 --description "検討：方針やルールを議論して決める"
 gh label create decision --force --color 5319e7 --description "判断（Decision コメント）を含む Issue"
-gh label create epic --force --color 3e4b9e --description "親ブランチ（epic/）を使う親 Issue"
+gh label create epic --force --color 3e4b9e --description "epic/ ブランチを使う親 Issue"
 (
   labels=$(gh api --paginate 'repos/{owner}/{repo}/labels?per_page=100' --jq '.[].name') || exit 1
   for label in question duplicate wontfix invalid "good first issue" "help wanted" accessibility awaiting-acceptance; do
